@@ -1,0 +1,99 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManageSystemError.IndexModel
+@{
+    ViewData["Title"] = "Quản lý SystemError Reports";
+}
+
+<h2>Danh sách báo cáo SystemError</h2>
+
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <input class="form-control" type="text" name="Search" value="@Model.Search" placeholder="Tìm theo mô tả hoặc User..." />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="Status">
+            <option value="">-- Trạng thái --</option>
+            <option value="0" selected="@(Model.Status == 0)">Pending</option>
+            <option value="1" selected="@(Model.Status == 1)">Approved</option>
+            <option value="2" selected="@(Model.Status == 2)">Rejected</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model.TotalCount > 0)
+{
+    <p><strong>@Model.TotalCount</strong> báo cáo</p>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Mô tả lỗi</th>
+            <th>Moderator xử lý</th>
+            <th>Trạng thái</th>
+            <th>Moderator Note</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var report in Model.Reports)
+        {
+            <tr>
+                <td>@report.UserName</td>
+                <td>@report.Description</td>
+                <td>@(string.IsNullOrEmpty(report.ModeratorName) ? "-" : report.ModeratorName)</td>
+                <td>
+                    @switch (report.StatusCode)
+                    {
+                        case 0:
+                            <span class="badge bg-warning">Pending</span>
+                            break;
+                        case 1:
+                            <span class="badge bg-success">Approved</span>
+                            break;
+                        case 2:
+                            <span class="badge bg-danger">Rejected</span>
+                            break;
+                    }
+                </td>
+
+                <td>@report.ModeratorNote</td>
+                <td>@report.CreatedAt.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-page="Details" asp-route-id="@report.Id">Chi tiết</a>
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@report.Id">Edit</a>
+                    
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.Page == i ? "active" : "")">
+                    <a class="page-link"
+                       asp-page="./Index"
+                       asp-route-page="@i"
+                       asp-route-search="@Model.Search"
+                       asp-route-status="@Model.Status">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

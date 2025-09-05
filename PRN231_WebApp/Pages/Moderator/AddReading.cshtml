@@ -1,0 +1,140 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.AddReadingModel
+@{
+    ViewData["Title"] = "Tạo bài đọc";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Tạo bài đọc</h2>
+    @* --- Hiển thị thông báo thành công / thất bại --- *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+        foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @error.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    }
+
+    <form method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label for="readingTitle" class="form-label">Tiêu đề:</label>
+            <input type="text" id="readingTitle" name="Reading.Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="readingDescription" class="form-label">Mô tả:</label>
+            <input type="text" id="readingDescription" name="Reading.Description" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="readingContent" class="form-label">Nội dung:</label>
+            <textarea id="readingContent" name="Reading.Content" rows="10" class="form-control" required></textarea>
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Reading.IsPremium" class="form-check-input" />
+            <label asp-for="Reading.IsPremium" class="form-check-label"></label>
+        </div>
+
+        <hr />
+
+        <h3 class="mb-4">Danh sách câu hỏi</h3>
+
+        <div id="question-container">
+            <!-- Nội dung câu hỏi sẽ render tại đây -->
+        </div>
+
+        <button type="button" onclick="addQuestion()" class="btn btn-outline-primary mt-3">+ Thêm câu hỏi</button>
+        <button type="submit" class="btn btn-primary mt-3">Tạo bài đọc</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let questionIndex = 0;
+
+        function addQuestion() {
+            const container = document.getElementById("question-container");
+
+            const questionBlock = document.createElement("div");
+            questionBlock.className = "question-block mb-4 p-3 border rounded";
+            questionBlock.setAttribute("data-index", questionIndex);
+
+            questionBlock.innerHTML = `
+                <div class="mb-3">
+                    <label class="form-label">Câu hỏi:</label>
+                    <input type="text" name="Reading.Questions[${questionIndex}].QuestionText" class="form-control" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Loại:</label>
+                    <select name="Reading.Questions[${questionIndex}].QuestionType" class="form-select question-type">
+                        <option value="1">Trắc nghiệm</option>
+                        <option value="2">Điền đáp án</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <div class="mc-fields">
+                        <label class="form-label">Đáp án trắc nghiệm:</label>
+                        <div class="d-flex align-items-center mb-2">
+                            <label class="me-2">A:</label>
+                            <input type="text" name="Reading.Questions[${questionIndex}].OptionA" class="form-control me-2" style="width: 150px;" />
+                            <label class="me-2">B:</label>
+                            <input type="text" name="Reading.Questions[${questionIndex}].OptionB" class="form-control me-2" style="width: 150px;" />
+                            <label class="me-2">C:</label>
+                            <input type="text" name="Reading.Questions[${questionIndex}].OptionC" class="form-control me-2" style="width: 150px;" />
+                            <label class="me-2">D:</label>
+                            <input type="text" name="Reading.Questions[${questionIndex}].OptionD" class="form-control me-2" style="width: 150px;" />
+                        </div>
+                        <div>
+                            <label class="form-label">Đáp án đúng (A/B/C/D):</label>
+                            <input type="text" name="Reading.Questions[${questionIndex}].CorrectOption" class="form-control" style="width: 50px;" maxlength="1" />
+                        </div>
+                    </div>
+                    <div class="essay-field" style="display: none;">
+                        <label class="form-label">Đáp án đúng:</label>
+                        <input type="text" name="Reading.Questions[${questionIndex}].Answer" class="form-control" />
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(questionBlock);
+            initToggle(questionBlock);
+
+            questionIndex++;
+        }
+
+        function initToggle(block) {
+            const select = block.querySelector(".question-type");
+            const mc = block.querySelector(".mc-fields");
+            const essay = block.querySelector(".essay-field");
+
+            function toggle() {
+                if (select.value === "1") {
+                    mc.style.display = "block";
+                    essay.style.display = "none";
+                } else {
+                    mc.style.display = "none";
+                    essay.style.display = "block";
+                }
+            }
+
+            toggle();
+            select.addEventListener("change", toggle);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            addQuestion();
+        });
+    </script>
+}

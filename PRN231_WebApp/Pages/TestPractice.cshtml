@@ -1,0 +1,134 @@
+@page
+@model PRN231_WebApp.Pages.TestPracticeModel
+@{
+    ViewData["Title"] = "Danh sách bài test";
+    int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+}
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Bài test</li>
+        </ul>
+        <h1 class="white-text">Danh sách bài Test</h1>
+    </div>
+</div>
+
+<div class="section py-5">
+    <div class="container">
+        <!-- Hiển thị thông báo -->
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["Success"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["Error"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <!-- Bộ lọc và tìm kiếm -->
+        <div class="card p-3 shadow-sm mb-4">
+            <form method="get" class="row g-2 align-items-center">
+                <div class="col-md-3">
+                    <select name="isPremium" class="form-select" onchange="this.form.submit()">
+                        <option value="" selected="@(Model.IsPremium == null ? "selected" : null)">Tất cả</option>
+                        <option value="false" selected="@(Model.IsPremium == false ? "selected" : null)">Free</option>
+                        <option value="true" selected="@(Model.IsPremium == true ? "selected" : null)">Premium</option>
+                    </select>
+                </div>
+
+                <div class="col-md-6">
+                    <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Tìm kiếm tiêu đề bài test..." />
+                </div>
+
+                <div class="col-md-3">
+                    <button type="submit" class="btn btn-outline-primary w-100">Tìm</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Danh sách Test -->
+        <div class="row">
+            @if (Model.Tests.Any())
+            {
+                @foreach (var test in Model.Tests)
+                {
+                    <div class="col-md-6">
+                        <div class="card shadow-sm mb-4 h-100 position-relative">
+                            <div class="card-body">
+                                <h5 class="card-title mb-2">
+                                    <a asp-page="/TestPracticeDetail" asp-route-id="@test.Id">@test.Title</a>
+                                </h5>
+
+                                <p class="mb-1"><small class="text-muted">Ngày tạo: @test.CreatedAt.ToString("dd/MM/yyyy")</small></p>
+
+                                <p class="card-text mt-2">@test.Description</p>
+
+                                <p class="mb-1"><small class="text-muted">Thời lượng: @(test.DurationInSeconds / 60) phút</small></p>
+
+                                <!-- Sticker -->
+                                <span class="badge bg-@(test.IsPremium ? "warning text-dark" : "success") position-absolute top-0 end-0 m-2">
+                                    @(test.IsPremium ? "Premium" : "Free")
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="text-muted">Không có bài test nào để hiển thị.</p>
+            }
+        </div>
+
+        <!-- Phân trang -->
+        @if (totalPages > 1)
+        {
+            <div class="row mt-4">
+                <div class="col-md-12">
+                    <nav class="d-flex justify-content-center">
+                        <ul class="pagination">
+                            <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                                <a class="page-link"
+                                   asp-page="TestPractice"
+                                   asp-route-pageNumber="@(Model.PageNumber - 1)"
+                                   asp-route-pageSize="@Model.PageSize"
+                                   asp-route-isPremium="@Model.IsPremium"
+                                   asp-route-search="@Model.Search">Back</a>
+                            </li>
+
+                            @for (int i = 1; i <= totalPages; i++)
+                            {
+                                <li class="page-item @(i == Model.PageNumber ? "active" : "")">
+                                    <a class="page-link"
+                                       asp-page="TestPractice"
+                                       asp-route-pageNumber="@i"
+                                       asp-route-pageSize="@Model.PageSize"
+                                       asp-route-isPremium="@Model.IsPremium"
+                                       asp-route-search="@Model.Search">@i</a>
+                                </li>
+                            }
+
+                            <li class="page-item @(Model.PageNumber >= totalPages ? "disabled" : "")">
+                                <a class="page-link"
+                                   asp-page="TestPractice"
+                                   asp-route-pageNumber="@(Model.PageNumber + 1)"
+                                   asp-route-pageSize="@Model.PageSize"
+                                   asp-route-isPremium="@Model.IsPremium"
+                                   asp-route-search="@Model.Search">Next</a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        }
+    </div>
+</div>

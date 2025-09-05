@@ -1,0 +1,99 @@
+﻿@page 
+@model PRN231_WebApp.Pages.PaymentSuccessModel
+@{
+}
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.441.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Main Content -->
+<div class=" mx-auto bg-gradient-to-br from-green-50 via-white to-blue-50 h-full" style="margin-top:57px;">
+        <div class="max-w-4xl mx-auto">
+            <!-- Success Header -->
+        <div class="text-center mb-12 mt-10">
+            <div style="height:50px"></div>
+                <div class="w-24 h-24 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i data-lucide="check-circle" class="w-12 h-12 text-white"></i>
+                </div>
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-green-600 to-emerald-600 bg-clip-text text-transparent">Cảm ơn bạn!</h1>
+                <p class="text-xl text-gray-600 mb-2">Thanh toán thành công và tài liệu đã sẵn sàng để đọc</p>
+                <p class="text-gray-500">Chúc bạn học tập hiệu quả với EduNote</p>
+            </div>
+
+        <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+            <!-- Main Content -->
+            <div class="lg:col-span-2 space-y-6 h-full">
+                <!-- Purchased Document -->
+                <div class="bg-white shadow-lg border-0 rounded-lg min-h-full">
+                    <div class="bg-gradient-to-r from-blue-50 to-green-50 p-6 rounded-t-lg">
+                        <h2 class="flex items-center text-xl font-bold">
+                            <i data-lucide="file-text" class="w-5 h-5 mr-2 text-blue-600"></i>
+                            Tài liệu đã mua
+                        </h2>
+                        <p class="text-gray-500">Bạn có thể bắt đầu đọc ngay bây giờ</p>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start space-x-6">
+                            <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-green-500 rounded-xl flex items-center justify-center flex-shrink-0">
+                                <i data-lucide="file-text" class="w-10 h-10 text-white"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between mb-4">
+                                    <div>
+                                        <h3 class="text-xl font-bold mb-2">Toán học lớp 12 - Giải tích</h3>
+                                        <p class="text-gray-600 mb-2">Tác giả: Thầy Minh</p>
+                                        <div class="flex items-center space-x-4 text-sm text-gray-500 mb-3">
+                                            <div class="flex items-center">
+                                                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current mr-1"></i>
+                                                4.8 (156 đánh giá)
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="bg-green-100 text-green-800 text-sm px-2 py-1 rounded flex items-center">
+                                        <i data-lucide="check-circle" class="w-3 h-3 mr-1"></i>
+                                        Đã mua
+                                    </span>
+                                </div>                                
+
+                                <div class="flex space-x-10">
+                                    <a href="/documents/1/read" class="bg-gradient-to-r from-blue-600 to-green-600 text-white px-4 py-2 rounded-md flex items-center hover:from-blue-700 hover:to-green-700">
+                                        <i data-lucide="book-open" class="w-5 h-5 mr-2"></i>
+                                        Đọc ngay
+                                    </a>
+                                    <a href="/documents/1" class="border border-gray-300 text-gray-700 px-4 py-2 rounded-md hover:bg-gray-100">Xem chi tiết</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6 h-full">
+                <!-- Quick Actions -->
+                <div class="bg-white shadow-lg border-0 rounded-lg min-h-full">
+                    <div class="p-6">
+                        <h2 class="text-lg font-bold">Thao tác nhanh</h2>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <a href="/documents/1/read" class="block bg-gradient-to-r from-blue-600 to-green-600 text-white px-4 py-2 rounded-md text-center hover:from-blue-700 hover:to-green-700">
+                            <i data-lucide="book-open" class="w-4 h-4 mr-2 inline"></i>
+                            Bắt đầu đọc
+                        </a>
+                        <a href="/documents" class="block border border-gray-300 text-gray-700 px-4 py-2 rounded-md text-center hover:bg-gray-100">
+                            <i data-lucide="file-text" class="w-4 h-4 mr-2 inline"></i>
+                            Khám phá thêm
+                        </a>
+                        <a href="/" class="block border border-gray-300 text-gray-700 px-4 py-2 rounded-md text-center hover:bg-gray-100">
+                            <i data-lucide="home" class="w-4 h-4 mr-2 inline"></i>
+                            Về trang chủ
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>             
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>

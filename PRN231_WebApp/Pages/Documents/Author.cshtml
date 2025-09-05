@@ -1,0 +1,188 @@
+﻿@page "/documents/author/{id:guid}"
+@model PRN231_WebApp.Pages.Documents.AuthorModel
+@{
+}
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    tailwind.config = {
+    theme: {
+    extend: {
+    colors: {
+    blue: {
+    50: '#EFF6FF',
+    100: '#DBEAFE',
+    600: '#2563EB',
+    700: '#1D4ED8',
+    },
+    green: {
+    50: '#F0FDF4',
+    100: '#DCFCE7',
+    600: '#16A34A',
+    },
+    orange: {
+    100: '#FFEDD5',
+    800: '#9A3412',
+    },
+    },
+    },
+    },
+    }
+</script>
+<div class="section" style="
+    padding-bottom: 0px;
+    padding-top: 55px;
+">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg);"></div>
+</div>
+<div class="section" style="
+    padding-bottom: 0px;
+    padding-top: 55px;
+">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg);"></div>
+</div>
+<div class="container mx-auto px-4 py-8 mt-16">
+    <!-- Breadcrumb -->
+    <div class="flex items-center space-x-2 text-sm text-gray-600 mb-8">
+        <a href="/" class="hover:text-blue-600">Trang chủ</a>
+        <span>/</span>
+        <a href="/documents" class="hover:text-blue-600">Tài liệu</a>
+        <span>/</span>
+        @if(Model.Documents.Any()){
+            <span class="text-gray-900">Tác giả: @Model.Documents.First().UserName</span>
+        }       
+    </div>
+    <div class=" mx-auto px-4 py-8">
+        <!-- Search and Filters -->
+        <div class="bg-white/95 backdrop-blur-sm rounded-xl shadow-md border border-gray-200 p-6 mb-6 sticky top-0 z-10">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="filter" class="w-5 h-5 text-gray-500"></i>
+                    <span class="text-base font-semibold text-gray-800">Bộ lọc nâng cao</span>
+                </div>
+                <span class="bg-blue-100 text-blue-700 text-sm font-medium px-2.5 py-1 rounded-full">
+                    @(Model.Documents?.Count() ?? 0) kết quả
+                </span>
+            </div>
+            <form class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3">
+                <!-- Search -->
+                <div class="lg:col-span-3 relative">
+                    <input type="text" asp-for="@Model.FilterRequest.Search"
+                           placeholder="Tìm kiếm tài liệu..."
+                           class="w-full pl-10 pr-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300 text-sm text-gray-800 placeholder-gray-400"
+                           style="box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);"
+                           onchange="this.form.submit()" />
+                </div>
+
+                <!-- Sort -->
+                <div>
+                    <select asp-for="@Model.FilterRequest.Sort" class="h-full w-full border border-gray-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300 text-sm text-gray-800"
+                            style="box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);" onchange="this.form.submit()">
+                        <option value="popular">Phổ biến nhất</option>
+                        <option value="rating">Đánh giá cao</option>
+                        <option value="newest">Mới nhất</option>
+                        <option value="oldest">Cũ nhất</option>
+                    </select>
+                </div>
+
+                <!-- Premium or Free -->
+                <div>
+                    <select asp-for="@Model.FilterRequest.Type" class="h-full w-full border border-gray-200 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-600 transition-all duration-300 text-sm text-gray-800 "
+                            style="box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);"
+                            onchange="this.form.submit()">
+                        <option value="all">Tất cả gói học</option>
+                        <option value="free">Miễn phí</option>
+                        <option value="premium">Premium</option>
+                    </select>
+                </div>
+                <input type="hidden" asp-for="@Model.FilterRequest.Page" />
+            </form>
+        </div>
+
+        <!-- Documents Grid -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            @if (Model.Documents != null && Model.Documents.Any())
+            {
+                @foreach (var document in Model.Documents)
+                {
+                    <!-- Document Card -->
+                    <div class="bg-white rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border-0" style="height:fit-content">
+                        <div class="p-4">
+                            <div class="flex items-start justify-between">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                    <i data-lucide="file-text" class="w-6 h-6 text-blue-600"></i>
+                                </div>
+                                <span class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded">@document.Type</span>
+                            </div>
+                            <h3 class="text-lg font-semibold line-clamp-2">@document.Title</h3>
+                            <p class="text-sm text-gray-600 line-clamp-2">@document.Description</p>
+                        </div>
+                        <div class="p-4">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-sm text-gray-500">
+                                    <span class="flex items-center">
+                                        <i data-lucide="users" class="w-4 h-4 mr-1"></i>
+                                        @document.View
+                                    </span>
+                                    <div class="flex items-center">
+                                        <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-current mr-1"></i>
+                                        @document.Rating
+                                    </div>
+                                </div>
+                                <div class="flex flex-wrap gap-1">
+                                    @foreach (var tag in document.Tags)
+                                    {
+                                        <span class="bg-gray-100 text-gray-700 text-xs font-medium px-2 py-0.5 rounded">@tag</span>
+                                    }
+                                    <span class="bg-gray-100 text-gray-700 text-xs font-medium px-2 py-0.5 rounded">+1</span>
+                                </div>
+                                <div>
+
+                                    <span class="text-sm text-gray-500">Bởi: @document.UserName</span>
+                                </div>
+                                <div class="flex items-center justify-between pt-2">
+                                    <div class="flex space-x-2 ml-auto">
+                                        <a href="/documents/1" class="border border-gray-300 rounded-md px-3 py-1 text-sm font-medium text-gray-700 hover:bg-gray-50 flex items-center">
+                                            <i data-lucide="eye" class="w-4 h-4 mr-1"></i>
+                                            Xem
+                                        </a>
+                                        <a href="/documents/1/read" class="bg-blue-600 text-white rounded-md px-3 py-1 text-sm font-medium hover:bg-blue-700 flex items-center">
+                                            <i data-lucide="book-open" class="w-4 h-4 mr-1"></i>
+                                            Đọc ngay
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <!-- Pagination -->
+        <div class="text-center mt-12">
+            <nav class="inline-flex items-center space-x-2">
+                <form class="flex items-center space-x-2">
+                    <button class=" border border-gray-300 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed" @(Model.FilterRequest.Page > 1 ? "" : "disable")>
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    @{
+                        var totalPages = Model.TotalCount / Model.FilterRequest.PageSize + 1;
+                    }
+                    @for (int i = 1; i <= totalPages; i++)
+                    {
+                        <button class="bg-blue-600 text-white rounded-md px-4 py-2 text-sm font-medium hover:bg-blue-700">@i</button>
+                    }
+                    <button class="border border-gray-300 rounded-md px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50" @(Model.FilterRequest.Page == totalPages ? "" : "disable")>
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </form>
+
+            </nav>
+        </div>
+        <script>
+            lucide.createIcons();
+        </script>
+    </div>
+</div>
+

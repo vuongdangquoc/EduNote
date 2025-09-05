@@ -1,0 +1,477 @@
+﻿@page
+@model PRN231_WebApp.Pages.Documents.CreateModel
+@{
+}
+<div class="section" style="
+    padding-bottom: 0px;
+    padding-top: 55px;
+">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg);"></div>
+</div>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<style>
+    .gradient-bg {
+        background: linear-gradient(135deg, #e0f7fa 0%, #ffffff 100%);
+    }
+
+    .section-bg {
+        background: linear-gradient(135deg, #f9fafb 0%, #ffffff 100%);
+    }
+</style>
+<div class="px-4 py-12 gradient-bg min-h-screen">
+    <div class="max-w-4xl mx-auto">
+        <form id="upload-form" class="space-y-10" enctype="multipart/form-data" method="post">
+            <!-- Document Info -->
+            <div class="section-bg shadow-lg rounded-xl p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-xl font-semibold text-gray-700">Thông tin tài liệu</h2>
+                </div>
+                <div class="grid grid-cols-1 gap-6">
+                    <div>
+                        <label for="title" class="block text-sm font-medium text-gray-700">Tiêu đề tài liệu *</label>
+                        <input id="title" type="text" asp-for="DocumentCreateDTO.Title" placeholder="VD: Toán học lớp 12 - Giải tích" required
+                               class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                        <span asp-validation-for="DocumentCreateDTO.Title" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700">Mô tả</label>
+                        <textarea id="description" asp-for="DocumentCreateDTO.Description" placeholder="Mô tả ngắn gọn về nội dung tài liệu..."
+                                  class="h-40 mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200"></textarea>
+                    </div>
+                    @* <div class="grid grid-cols-1 md:grid-cols-2 gap-6"> *@
+                    @*     <div> *@
+                    @*         <label for="subject" class="block text-sm font-medium text-gray-700">Môn học *</label> *@
+                    @*         <select id="subject" required *@
+                    @*                 class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200"> *@
+                    @*             <option value="" disabled selected>Chọn môn học</option> *@
+                    @*             <option value="math">Toán học</option> *@
+                    @*             <option value="physics">Vật lý</option> *@
+                    @*             <option value="chemistry">Hóa học</option> *@
+                    @*             <option value="biology">Sinh học</option> *@
+                    @*             <option value="literature">Ngữ văn</option> *@
+                    @*             <option value="english">Tiếng Anh</option> *@
+                    @*             <option value="history">Lịch sử</option> *@
+                    @*             <option value="geography">Địa lý</option> *@
+                    @*         </select> *@
+                    @*     </div> *@
+                    @* </div> *@
+                    <div>
+                        <label for="tags" class="block text-sm font-medium text-gray-700">Tags (tùy chọn)</label>
+                        <input id="tags" asp-for="Tags" type="text" placeholder="VD: công thức, bài tập, lý thuyết (cách nhau bằng dấu phẩy)"
+                               class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                    </div>
+                    <div>
+                        <label for="access" class="block text-sm font-medium text-gray-700">Quyền truy cập</label>
+                        <select id="access" asp-for="DocumentCreateDTO.Type" class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200" onchange="toggleAccountField()">
+                            <option value="free" selected>Miễn phí</option>
+                            <option value="premium">Premium</option>
+                        </select>
+                    </div>
+                    <div id="account-field" class="hidden">
+                        <label for="account-number" class="block text-sm font-medium text-gray-700">Số tài khoản *</label>
+                        <input id="account-number" asp-for="BankAccount" type="text" placeholder="Nhập số tài khoản của bạn" required
+                               class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+
+                    </div>
+                    <div id="price-field" class="hidden">
+
+                        <label for="price" class="block text-sm font-medium text-gray-700">Gía *</label>
+                        <input id="account-number" asp-for="DocumentCreateDTO.Price" type="number" placeholder="Nhập giá" required
+                               class="mt-1 block w-full border border-gray-300 rounded-md p-3 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition duration-200">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="section-bg shadow-lg rounded-xl p-6">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6">Tải lên file</h2>
+                <div class="text-center">
+                    <div id="drop-zone"
+                         class="border-2 border-dashed rounded-xl p-10 text-center transition-all duration-300 border-gray-300 hover:border-blue-500 hover:bg-blue-50 cursor-pointer">
+                        <i data-lucide="upload" class="w-12 h-12 text-gray-500 mx-auto mb-4 animate-pulse"></i>
+                        <p class="text-lg font-medium text-gray-700 mb-2">Kéo thả file PDF vào đây hoặc</p>
+                        <input type="file" asp-for="DocumentFile" id="file-input" multiple accept=".pdf" class="hidden">
+                        <button type="button" id="select-files-btn" class="inline-flex items-center px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200">
+                            Chọn file
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">Chỉ hỗ trợ PDF (tối đa 50MB)</p>
+                        <span asp-validation-for="DocumentFile" class="text-danger"></span>
+                    </div>
+                    <div id="file-list" class="mt-6 space-y-4">
+                        <h4 class="font-medium text-gray-700">File đã chọn:</h4>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div class="section-bg shadow-lg rounded-xl p-6">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6">Xem trước tài liệu</h2>
+                <div class="text-center">
+                    <div id="preview-area" class="border border-gray-200 rounded-lg p-6 bg-white min-h-[400px] max-h-[600px] overflow-auto shadow-inner">
+                        <div class="text-center text-gray-500">
+                            <i data-lucide="file-text" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+                            <p>Chưa có file nào được chọn</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upload Guidelines -->
+            <div class="section-bg shadow-lg rounded-xl p-6">
+                <h2 class="text-xl font-semibold text-gray-700 mb-6">Hướng dẫn tải lên</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mt-1"></i>
+                        <p class="text-gray-600">Tài liệu phải có nội dung giáo dục</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mt-1"></i>
+                        <p class="text-gray-600">Không vi phạm bản quyền</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="check-circle" class="w-6 h-6 text-green-600 mt-1"></i>
+                        <p class="text-gray-600">Chất lượng rõ ràng, dễ đọc</p>
+                    </div>
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="alert-circle" class="w-6 h-6 text-yellow-600 mt-1"></i>
+                        <p class="text-gray-600">Tài liệu sẽ được xét duyệt trong 24h</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-center space-x-6">
+                <a href="/documents" class="inline-flex items-center px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:bg-gray-100 transition duration-200">
+                    <i data-lucide="arrow-left" class="w-5 h-5 mr-2"></i>
+                    Quay lại
+                </a>
+                <button type="submit" id="submit-btn"
+                        class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-blue-600 to-green-600 text-white rounded-lg hover:from-blue-700 hover:to-green-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200 disabled:opacity-50"
+                        disabled>
+                    <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+                    Tải lên tài liệu
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let uploadedFiles = [];
+    let currentPreviewIndex = -1;
+
+    // Get DOM elements
+    const dropZone = document.getElementById('drop-zone');
+    const fileInput = document.getElementById('file-input');
+    const selectFilesBtn = document.getElementById('select-files-btn');
+    const fileList = document.getElementById('file-list');
+    const submitBtn = document.getElementById('submit-btn');
+    const previewArea = document.getElementById('preview-area');
+    const accessSelect = document.getElementById('access');
+    const accountField = document.getElementById('account-field');
+    const priceField  = document.getElementById('price-field');
+    // Configure pdf.js worker
+    if (typeof pdfjsLib !== 'undefined') {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        console.log('pdf.js worker configured');
+    } else {
+        console.error('pdf.js not loaded');
+    }
+
+    // Toggle account field based on access selection
+    function toggleAccountField() {
+        if (accessSelect.value === 'premium') {
+            accountField.classList.remove('hidden');
+            document.getElementById('account-number').setAttribute('required', 'required');
+            priceField.classList.remove('hidden');
+            document.getElementById('price-field').setAttribute('required', 'required');
+        } else {
+            accountField.classList.add('hidden');
+            document.getElementById('account-number').removeAttribute('required');
+            priceField.classList.add('hidden');
+            document.getElementById('price-field').removeAttribute('required');
+        }
+    }
+
+    // Initial call to set the state
+    toggleAccountField();
+
+    // File input handler
+    selectFilesBtn.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', (event) => {
+        handleFiles(event.target.files);
+    });
+
+    // Drag and drop handlers
+    dropZone.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        dropZone.classList.add('border-blue-500', 'bg-blue-50');
+    });
+
+    dropZone.addEventListener('dragleave', (event) => {
+        event.preventDefault();
+        dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+    });
+
+    dropZone.addEventListener('drop', (event) => {
+        event.preventDefault();
+        dropZone.classList.remove('border-blue-500', 'bg-blue-50');
+        handleFiles(event.dataTransfer.files);
+    });
+
+    function handleFiles(files) {
+        try {
+            const validFiles = Array.from(files).filter(file => {
+                const ext = file.name.toLowerCase().split('.').pop();
+                const isValidType = ext === 'pdf';
+                const isValidSize = file.size <= 50 * 1024 * 1024 && file.size > 0;
+                if (!isValidType) {
+                    console.warn(`File ${file.name} bị từ chối: Chỉ hỗ trợ định dạng PDF`);
+                    alert(`File ${file.name} không được chấp nhận. Vui lòng chỉ tải lên file PDF.`);
+                }
+                if (!isValidSize) {
+                    console.warn(`File ${file.name} có kích thước không hợp lệ: ${file.size} bytes`);
+                    alert(`File ${file.name} không hợp lệ: Kích thước phải từ 1 byte đến 50MB.`);
+                }
+                return isValidType && isValidSize;
+            });
+
+            console.log('Valid files:', validFiles.map(f => ({ name: f.name, type: f.type, size: f.size })));
+            uploadedFiles = [...uploadedFiles, ...validFiles];
+            updateFileList();
+
+            // Auto-preview first file if none selected
+            if (currentPreviewIndex === -1 && uploadedFiles.length > 0) {
+                previewFile(0);
+            }
+        } catch (error) {
+            console.error('Lỗi khi xử lý file:', error);
+            previewArea.innerHTML = `
+                <div class="text-center text-red-500">
+                    <i data-lucide="alert-circle" class="w-16 h-16 mx-auto mb-4"></i>
+                    <p>Lỗi khi xử lý file: ${error.message}</p>
+                </div>
+            `;
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+    }
+
+    function removeFile(index) {
+        try {
+            uploadedFiles.splice(index, 1);
+            updateFileList();
+
+            // Update preview if current file was removed
+            if (currentPreviewIndex === index) {
+                currentPreviewIndex = -1;
+                showEmptyPreview();
+            } else if (currentPreviewIndex > index) {
+                currentPreviewIndex--;
+            }
+        } catch (error) {
+            console.error('Lỗi khi xóa file:', error);
+        }
+    }
+
+    async function previewFile(index) {
+        try {
+            currentPreviewIndex = index;
+            const file = uploadedFiles[index];
+            if (!file) {
+                throw new Error('Không tìm thấy file tại vị trí ' + index);
+            }
+            const ext = file.name.toLowerCase().split('.').pop();
+            console.log('Đang xem trước file:', { name: file.name, extension: ext, size: file.size });
+
+            // Update file list to show current preview
+            updateFileList();
+
+            // Check file size to ensure it's not empty
+            if (file.size === 0) {
+                throw new Error('File rỗng');
+            }
+
+            if (ext === 'pdf' && typeof pdfjsLib !== 'undefined') {
+                await previewPDF(file);
+            } else {
+                throw new Error('pdf.js không được tải');
+            }
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        } catch (error) {
+            console.error('Lỗi khi xem trước file:', error);
+            previewArea.innerHTML = `
+                <div class="text-center text-red-500">
+                    <i data-lucide="alert-circle" class="w-16 h-16 mx-auto mb-4"></i>
+                    <p>Lỗi khi xem trước tài liệu: ${error.message}</p>
+                </div>
+            `;
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        }
+    }
+
+    async function previewPDF(file) {
+        try {
+            const arrayBuffer = await file.arrayBuffer();
+            if (arrayBuffer.byteLength === 0) {
+                throw new Error('File PDF rỗng hoặc không thể đọc');
+            }
+            const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+            const numPages = pdf.numPages;
+            if (numPages === 0) {
+                throw new Error('File PDF không chứa trang nào');
+            }
+            console.log(`Đang render PDF với ${numPages} trang`);
+
+            const maxWidth = previewArea.clientWidth - 32;
+                    const previewContainer = document.createElement('div');
+    previewContainer.className = 'w-full';
+
+    const infoBlock = document.createElement('div');
+
+    const canvasWrapper = document.createElement('div');
+    canvasWrapper.className = 'bg-white rounded-lg p-4 border overflow-auto';
+
+    for (let pageNum = 1; pageNum <= numPages; pageNum++) {
+        const page = await pdf.getPage(pageNum);
+        const viewport = page.getViewport({ scale: 1.0 });
+        const scale = maxWidth / viewport.width;
+        const scaledViewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+        canvas.height = scaledViewport.height;
+        canvas.width = scaledViewport.width;
+        canvas.className = 'mb-4 border border-gray-200';
+
+        await page.render({
+            canvasContext: context,
+            viewport: scaledViewport
+        }).promise;
+
+        canvasWrapper.appendChild(canvas);
+    }
+
+    previewContainer.appendChild(canvasWrapper);
+
+    // Clear previewArea and add new content
+    previewArea.innerHTML = '';
+    previewArea.appendChild(previewContainer);
+        } catch (error) {
+            throw new Error(`Không thể hiển thị PDF: ${error.message}`);
+        }
+    }
+
+    function showEmptyPreview() {
+        previewArea.innerHTML = `
+            <div class="text-center text-gray-500">
+                <i data-lucide="file-text" class="w-16 h-16 mx-auto mb-4 text-gray-300"></i>
+                <p>Chưa có file nào được chọn</p>
+            </div>
+        `;
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    }
+
+    function updateFileList() {
+        try {
+            fileList.innerHTML = '<h4 class="font-medium text-gray-700">File đã chọn:</h4>';
+            fileList.classList.toggle('hidden', uploadedFiles.length === 0);
+            submitBtn.disabled = uploadedFiles.length === 0;
+
+            uploadedFiles.forEach((file, index) => {
+                const isCurrentPreview = index === currentPreviewIndex;
+                const fileItem = document.createElement('div');
+                fileItem.className = `flex items-center justify-between p-4 rounded-lg transition-all duration-200 ${
+                    isCurrentPreview ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50 hover:bg-gray-100'
+                }`;
+                fileItem.innerHTML = `
+                    <div class="flex items-center space-x-3 flex-1 cursor-pointer" onclick="previewFile(${index})">
+                        <i data-lucide="file-text" class="w-5 h-5 ${isCurrentPreview ? 'text-blue-600' : 'text-gray-600'}"></i>
+                        <div class="flex-1">
+                            <p class="font-medium text-sm ${isCurrentPreview ? 'text-blue-900' : 'text-gray-900'}">${file.name}</p>
+                            <p class="text-xs text-gray-500">${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        </div>
+                        ${isCurrentPreview ? '<i data-lucide="eye" class="w-4 h-4 text-blue-600"></i>' : ''}
+                    </div>
+                    <button type="button" class="p-2 text-gray-600 hover:bg-gray-200 rounded-full transition duration-200" onclick="event.stopPropagation(); removeFile(${index})">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                `;
+                fileList.appendChild(fileItem);
+            });
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+        } catch (error) {
+            console.error('Lỗi khi cập nhật danh sách file:', error);
+        }
+    }
+
+    // Form submission
+    // document.getElementById('upload-form').addEventListener('submit', async (event) => {
+    //     try {
+    //         event.preventDefault();
+    //         submitBtn.disabled = true;
+    //         submitBtn.innerHTML = `
+    //             <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+    //             Đang xử lý...
+    //         `;
+
+    //         Simulate upload process
+    //         await new Promise(resolve => setTimeout(resolve, 2000));
+
+    //         Show success message
+    //         alert('Tải lên tài liệu thành công! Tài liệu của bạn sẽ được xét duyệt trong 24h.');
+
+    //         Reset form
+    //         uploadedFiles = [];
+    //         currentPreviewIndex = -1;
+    //         updateFileList();
+    //         showEmptyPreview();
+    //         document.getElementById('upload-form').reset();
+    //         toggleAccountField(); Reset account field visibility
+
+    //         submitBtn.disabled = false;
+    //         submitBtn.innerHTML = `
+    //             <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+    //             Tải lên tài liệu
+    //         `;
+
+    //         if (window.lucide) {
+    //             window.lucide.createIcons();
+    //         }
+    //     } catch (error) {
+    //         console.error('Lỗi khi gửi form:', error);
+    //         submitBtn.disabled = false;
+    //         submitBtn.innerHTML = `
+    //             <i data-lucide="upload" class="w-5 h-5 mr-2"></i>
+    //             Tải lên tài liệu
+    //         `;
+    //     }
+    // });
+
+    // Initialize icons
+    try {
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    } catch (error) {
+        console.warn('Lucide icons không được tải:', error);
+    }
+</script>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,67 @@
+﻿@page
+@model PRN231_WebApp.Pages.ManageUsersModel
+@{
+}
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg)"></div>
+
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Quản lý người dùng</li>
+        </ul>
+        <h1 class="white-text">Quản lý người dùng</h1>
+    </div>
+</div>
+
+<div class="container mt-4">
+    @if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == true)
+    {
+        <div class="text-success fw-bold text-center mb-3">@TempData["Msg"]</div>
+    }
+    else if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == false)
+    {
+        <span class="text-danger fw-bold text-center mb-3">@TempData["Msg"]</span>
+    }
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Tên người dùng</th>
+                <th>Email</th>
+                <th>Quyền</th>
+                <th>Số lần bị vi phạm</th>
+                <th>Bị ban đến</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(var user in Model.Users)
+            {
+                <tr>
+                    <td>@user.Username</td>
+                    <td>@user.Email</td>
+                    <td class="fw-bold">@user.Role</td>
+                    <td>@user.ReportViolationCount</td>
+                    <td>@(user.ReportBanUntil.HasValue ? user.ReportBanUntil : "N/A")</td>
+                    <td>
+                        <form method="post" class="d-flex justify-content-between">
+                            <input type="hidden" name="userId" value="@user.Id" />
+                            @if (user.IsActive)
+                            {
+                                <span>Hoạt động</span>
+                                <input type="hidden" name="status" value="false" />
+                                <button type="submit" class="btn btn-danger"><i class="fa fa-lock"></i></button>
+                            }
+                            else
+                            {
+                                <span>Bị khóa</span>
+                                <input type="hidden" name="status" value="true" />
+                                <button type="submit" class="btn btn-success"><i class="fa fa-unlock"></i></button>
+                            }
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

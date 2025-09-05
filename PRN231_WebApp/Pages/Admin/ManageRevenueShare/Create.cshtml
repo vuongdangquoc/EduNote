@@ -1,0 +1,25 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManageRevenueShare.CreateModel
+@{
+    ViewData["Title"] = "Tạo chia sẻ doanh thu";
+}
+
+<h2>Tạo chia sẻ doanh thu</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Document ID</label>
+        <input asp-for="Input.DocumentId" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>User ID</label>
+        <input asp-for="Input.UserId" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Số tiền</label>
+        <input asp-for="Input.Amount" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Tạo mới</button>
+    <a asp-page="Index" class="btn btn-secondary">Quay lại</a>
+</form>

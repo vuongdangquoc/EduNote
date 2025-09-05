@@ -1,0 +1,133 @@
+﻿@page
+@model PRN231_WebApp.Pages.User.UserTransactionModel
+@{
+    ViewData["Title"] = "Lịch sử giao dịch";
+}
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    .nav-tabs .nav-link {
+        color: #333 !important;
+    }
+
+        .nav-tabs .nav-link.active {
+            color: #000 !important;
+            background-color: #f8f9fa !important;
+        }
+</style>
+
+<!-- Header Section -->
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li><a asp-page="/User/Profile">Tài khoản</a></li>
+            <li>Lịch sử giao dịch</li>
+        </ul>
+        <h1 class="white-text">📜 Lịch sử giao dịch</h1>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="card shadow-sm p-4">
+                    <h4 class="mb-4 text-center">Tất cả giao dịch của bạn</h4>
+
+                    <!-- Tabs -->
+                    <ul class="nav nav-tabs mb-4" id="transactionTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="deposits-tab" data-bs-toggle="tab" data-bs-target="#deposits" type="button" role="tab">
+                                💰 Nạp tiền
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="withdrawals-tab" data-bs-toggle="tab" data-bs-target="#withdrawals" type="button" role="tab">
+                                💸 Rút tiền
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content">
+                        <!-- Deposits -->
+                        <div class="tab-pane fade show active" id="deposits" role="tabpanel">
+                            @if (!Model.Deposits.Any())
+                            {
+                                <p class="text-center text-muted">Bạn chưa có giao dịch nạp tiền nào.</p>
+                            }
+                            else
+                            {
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Ngày</th>
+                                            <th>Số tiền</th>
+                                            <th>Trạng thái</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var d in Model.Deposits)
+                                        {
+                                            <tr>
+                                                <td>@d.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                                <td class="text-success fw-bold">@d.Amount.ToString("N0") đ</td>
+                                                <td>
+                                                    @if (d.Status == 1)
+                                                    {
+                                                        <span class="badge bg-success">Thành công</span>
+                                                    }
+                                                    else if (d.Status == 0)
+                                                    {
+                                                        <span class="badge bg-warning">Đang xử lý</span>
+                                                    }
+                                                    else
+                                                    {
+                                                        <span class="badge bg-danger">Thất bại</span>
+                                                    }
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                        </div>
+
+                        <!-- Withdrawals -->
+                        <div class="tab-pane fade" id="withdrawals" role="tabpanel">
+                            @if (!Model.Withdrawals.Any())
+                            {
+                                <p class="text-center text-muted">Bạn chưa có giao dịch rút tiền nào.</p>
+                            }
+                            else
+                            {
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>Ngày</th>
+                                            <th>Số tiền</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach (var w in Model.Withdrawals)
+                                        {
+                                            <tr>
+                                                <td>@w.CreatedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                                                <td class="text-danger fw-bold">@w.Amount.ToString("N0") đ</td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                        </div>
+                    </div>
+                    <!-- End Tab Content -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

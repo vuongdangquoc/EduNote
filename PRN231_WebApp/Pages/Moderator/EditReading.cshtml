@@ -1,0 +1,119 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.EditReadingModel
+@{
+    ViewData["Title"] = "Chỉnh sửa bài đọc";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Chỉnh sửa bài đọc</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (!ViewData.ModelState.IsValid)
+    {
+        foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @error.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    }
+
+    <form method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Tiêu đề:</label>
+            <input type="text" name="Reading.Title" value="@Model.Reading.Title" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mô tả:</label>
+            <input type="text" name="Reading.Description" value="@Model.Reading.Description" class="form-control" required />
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Nội dung:</label>
+            <textarea name="Reading.Content" class="form-control" rows="10" required>@Model.Reading.Content</textarea>
+        </div>
+        <div class="mb-3 form-check">
+            <input asp-for="Reading.IsPremium" class="form-check-input" />
+            <label asp-for="Reading.IsPremium" class="form-check-label"></label>
+        </div>
+
+        <hr />
+        <h3>Câu hỏi</h3>
+        <div id="question-container">
+            <!-- Sẽ render bằng JS dựa theo Model -->
+        </div>
+        <button type="button" onclick="addQuestion()" class="btn btn-outline-primary mt-3">+ Thêm câu hỏi</button>
+        <button type="submit" class="btn btn-primary mt-3">Lưu thay đổi</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const questions = @Html.Raw(Json.Serialize(Model.Reading.Questions ?? new List<EditReadingModel.QuestionEditModel>()));
+        let questionIndex = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (questions.length === 0) addQuestion();
+            else {
+                questions.forEach(q => addQuestion(q));
+            }
+        });
+
+        function addQuestion(data = {}) {
+            const container = document.getElementById("question-container");
+            const block = document.createElement("div");
+            block.className = "question-block mb-4 p-3 border rounded";
+
+            block.innerHTML = `
+                <div class="mb-3">
+                    <label class="form-label">Câu hỏi:</label>
+                    <input type="text" name="Reading.Questions[${questionIndex}].QuestionText" class="form-control" value="${data.questionText ?? ''}" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Loại:</label>
+                    <select name="Reading.Questions[${questionIndex}].QuestionType" class="form-select question-type">
+                        <option value="1" ${(data.questionType == 1 ? 'selected' : '')}>Trắc nghiệm</option>
+                        <option value="2" ${(data.questionType == 2 ? 'selected' : '')}>Điền đáp án</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <div class="mc-fields" style="display: ${data.questionType == 1 ? 'block' : 'none'}">
+                        <label class="form-label">Đáp án trắc nghiệm:</label>
+                        <input type="text" name="Reading.Questions[${questionIndex}].OptionA" class="form-control mb-2" placeholder="A" value="${data.optionA ?? ''}" />
+                        <input type="text" name="Reading.Questions[${questionIndex}].OptionB" class="form-control mb-2" placeholder="B" value="${data.optionB ?? ''}" />
+                        <input type="text" name="Reading.Questions[${questionIndex}].OptionC" class="form-control mb-2" placeholder="C" value="${data.optionC ?? ''}" />
+                        <input type="text" name="Reading.Questions[${questionIndex}].OptionD" class="form-control mb-2" placeholder="D" value="${data.optionD ?? ''}" />
+                        <input type="text" name="Reading.Questions[${questionIndex}].CorrectOption" class="form-control" placeholder="Đáp án đúng (A/B/C/D)" maxlength="1" value="${data.correctOption ?? ''}" />
+                    </div>
+                    <div class="essay-field" style="display: ${data.questionType == 2 ? 'block' : 'none'}">
+                        <label class="form-label">Đáp án đúng:</label>
+                        <input type="text" name="Reading.Questions[${questionIndex}].Answer" class="form-control" value="${data.answer ?? ''}" />
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(block);
+            const select = block.querySelector(".question-type");
+            const mc = block.querySelector(".mc-fields");
+            const essay = block.querySelector(".essay-field");
+
+            select.addEventListener("change", () => {
+                if (select.value == "1") {
+                    mc.style.display = "block";
+                    essay.style.display = "none";
+                } else {
+                    mc.style.display = "none";
+                    essay.style.display = "block";
+                }
+            });
+
+            questionIndex++;
+        }
+    </script>
+}

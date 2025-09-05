@@ -1,0 +1,80 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManagePremium.IndexModel
+@{
+    ViewData["Title"] = "Quản lý Premium";
+}
+<a class="btn btn-primary" asp-page="Create">+ Tạo mới</a>
+<h2>Danh sách Gói Premium</h2>
+
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <input class="form-control" type="text" name="Search" value="@Model.Search" placeholder="Tìm theo tên..." />
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model.TotalCount > 0)
+{
+    <p><strong>@Model.TotalCount</strong> gói Premium</p>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Mô tả</th>
+            <th>Giá</th>
+            <th>Giảm giá</th>
+            <th>Thời hạn</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var premium in Model.Premiums)
+        {
+            <tr>
+                <td>@premium.Name</td>
+                <td>
+                    @Html.Raw(
+                    premium.Description.Length > 80
+                    ? premium.Description.Substring(0, 80) + "..."
+                    : premium.Description
+                                )
+            </td>
+
+                <td>@premium.Price.ToString("N2", new System.Globalization.CultureInfo("vi-VN")) đ</td>
+                <td>@premium.Discount.ToString("N2", new System.Globalization.CultureInfo("vi-VN")) %</td>
+                <td>@premium.ExpiredDate ngày</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-page="Details" asp-route-id="@premium.Id">Chi tiết</a>
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@premium.Id">Sửa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.Page == i ? "active" : "")">
+                    <a class="page-link"
+                       asp-page="./Index"
+                       asp-route-page="@i"
+                       asp-route-search="@Model.Search"
+                       >@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}

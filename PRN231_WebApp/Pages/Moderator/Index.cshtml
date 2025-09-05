@@ -1,0 +1,410 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.IndexModel
+@inject IConfiguration Configuration
+@{
+    ViewData["Title"] = "Thống kê hệ thống (Moderator)";
+    var stats = Model.Statistics;
+    Layout = "_ModeratorLayout";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4" style="position: relative; z-index: 1;">
+                <div>
+                    <h2 class="text-info mb-0">
+                        <i class="bi bi-bar-chart-line"></i>
+                        Báo cáo thống kê
+                        <small class="text-muted fs-6">(Moderator)</small>
+                    </h2>
+                </div>
+                <div class="text-muted" style="pointer-events: none; user-select: none;">
+                    <i class="bi bi-calendar3"></i>
+                    @DateTime.Now.ToString("dd/MM/yyyy")
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Filter Đơn Giản -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-funnel"></i> Bộ lọc thời gian
+                    </h5>
+                    <form method="get" class="row g-3">
+                        <div class="col-md-3 col-6">
+                            <label class="form-label">Tháng</label>
+                            <select name="Month" class="form-select">
+                                <!option disabled @(Model.Month == null ? "selected" : "")>Chọn tháng</!option>
+                                @for (int m = 1; m <= 12; m++)
+                                {
+                                    <!option value="@m" @(Model.Month == m ? "selected" : "")>Tháng @m</!option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label">Năm</label>
+                            <select name="Year" class="form-select">
+                                <!option disabled @(Model.Year == null ? "selected" : "")>Chọn năm</!option>
+                                @for (int y = DateTime.Now.Year - 3; y <= DateTime.Now.Year; y++)
+                                {
+                                    <!option value="@y" @(Model.Year == y ? "selected" : "")>@y</!option>
+                                }
+                            </select>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="submit" class="btn btn-info w-100">
+                                <i class="bi bi-search"></i> Xem thống kê
+                            </button>
+                        </div>
+                        <div class="col-md-3 col-6">
+                            <label class="form-label">&nbsp;</label>
+                            <div class="dropdown">
+                                <button class="btn btn-success dropdown-toggle w-100" type="button"
+                                        id="exportDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-download"></i> Xuất báo cáo
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="exportDropdown">
+                                    <li>
+                                        <a class="dropdown-item" href="@Configuration["Api:BaseUrl"]/api/moderator/ExportStatistic?month=@Model.Month&year=@Model.Year&format=csv" target="_blank">
+                                            <i class="bi bi-filetype-csv text-success"></i> Xuất CSV
+                                        </a>
+                                    </li>
+                                </ul>
+
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông báo lỗi -->
+    @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+    {
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    @Model.ErrorMessage
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Thông báo filter hiện tại -->
+    @if (Model.Statistics != null)
+    {
+        <div class="row mb-3">
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i>
+                    <strong>Đang hiển thị:</strong> Thống kê tháng @Model.Month/@Model.Year
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Nội dung thống kê -->
+    @if (stats == null)
+    {
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-warning text-center">
+                    <i class="bi bi-info-circle fs-3"></i>
+                    <h4 class="mt-2">Chưa có dữ liệu thống kê</h4>
+                    <p class="mb-0">Vui lòng chọn tháng và năm để xem báo cáo tương ứng.</p>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <!-- Cards thống kê chính -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h4 class="mb-3">Tổng quan hệ thống</h4>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card border-primary h-100">
+                    <div class="card-body text-center">
+                        <div class="text-primary mb-2">
+                            <i class="bi bi-people-fill fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Tổng người dùng</h5>
+                        <h2 class="text-primary mb-0">@stats.TotalUsers.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card border-info h-100">
+                    <div class="card-body text-center">
+                        <div class="text-info mb-2">
+                            <i class="bi bi-person fs-1"></i>
+                        </div>
+                        <h5 class="card-title">User miễn phí</h5>
+                        <h2 class="text-info mb-0">@stats.TotalFreeUsers.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6 mb-3">
+                <div class="card border-warning h-100">
+                    <div class="card-body text-center">
+                        <div class="text-warning mb-2">
+                            <i class="bi bi-star-fill fs-1"></i>
+                        </div>
+                        <h5 class="card-title">User Premium</h5>
+                        <h2 class="text-warning mb-0">@stats.TotalPremiumUsers.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards doanh thu -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h4 class="mb-3">Doanh thu hệ thống</h4>
+            </div>
+            <div class="col-lg-6 col-md-12 mb-3">
+                <div class="card border-success h-100">
+                    <div class="card-body text-center">
+                        <div class="text-success mb-2">
+                            <i class="bi bi-currency-dollar fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Doanh thu Premium</h5>
+                        <h2 class="text-success mb-0">@stats.TotalPremiumRevenue.ToString("N0") ₫</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 mb-3">
+                <div class="card border-success h-100">
+                    <div class="card-body text-center">
+                        <div class="text-success mb-2">
+                            <i class="bi bi-file-earmark-text fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Doanh thu tài liệu</h5>
+                        <h2 class="text-success mb-0">@stats.TotalDocumentRevenue.ToString("N0") ₫</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cards hoạt động kiểm duyệt -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <h4 class="mb-3">Hoạt động kiểm duyệt</h4>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card border-danger h-100">
+                    <div class="card-body text-center">
+                        <div class="text-danger mb-2">
+                            <i class="bi bi-flag-fill fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Báo cáo nội dung</h5>
+                        <h2 class="text-danger mb-0">@stats.TotalReports.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card border-secondary h-100">
+                    <div class="card-body text-center">
+                        <div class="text-secondary mb-2">
+                            <i class="bi bi-layers fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Bộ thẻ bị gỡ</h5>
+                        <h2 class="text-secondary mb-0">@stats.TotalRemovedSets.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card border-secondary h-100">
+                    <div class="card-body text-center">
+                        <div class="text-secondary mb-2">
+                            <i class="bi bi-file-x fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Tài liệu bị gỡ</h5>
+                        <h2 class="text-secondary mb-0">@stats.TotalRemovedDocuments.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="card border-dark h-100">
+                    <div class="card-body text-center">
+                        <div class="text-dark mb-2">
+                            <i class="bi bi-lock fs-1"></i>
+                        </div>
+                        <h5 class="card-title">Tài khoản bị khóa</h5>
+                        <h2 class="text-dark mb-0">@stats.TotalLockedUsers.ToString("N0")</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thông báo về quyền hạn -->
+        <div class="row">
+            <div class="col-12">
+                <div class="alert alert-light border">
+                    <h6 class="mb-2">
+                        <i class="bi bi-info-circle text-info"></i>
+                        Lưu ý về quyền truy cập
+                    </h6>
+                    <small class="text-muted">
+                        Với vai trò Moderator, bạn có thể xem các số liệu thống kê tổng hợp của hệ thống.
+                        Để xem chi tiết hoạt động của từng moderator, vui lòng liên hệ Super Admin.
+                    </small>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    .card {
+        transition: transform 0.2s;
+        overflow: visible !important;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+    .card-body {
+        overflow: visible !important;
+        position: relative;
+    }
+
+    /* Fix dropdown styling để tránh conflict */
+    .dropdown {
+        position: relative !important;
+    }
+
+    .dropdown-menu {
+        position: absolute !important;
+        z-index: 9999 !important; /* Tăng z-index cao hơn */
+        min-width: 200px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        border: 1px solid rgba(0,0,0,.15);
+        background-color: #fff;
+        background-clip: padding-box;
+    }
+
+    /* Đảm bảo header không interfere */
+    .d-flex.justify-content-between {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Form container */
+    .row {
+        overflow: visible !important;
+        position: relative;
+    }
+
+    /* Prevent pointer events on overlapping elements */
+    .text-muted {
+        pointer-events: none;
+        position: relative;
+        z-index: 1;
+    }
+
+    .alert-light {
+        background-color: #f8f9fa;
+        border-color: #dee2e6;
+    }
+
+    /* Fix cho Bootstrap dropdown animation */
+    .dropdown-menu.show {
+        display: block !important;
+        animation: none !important;
+    }
+</style>
+
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Bootstrap object:', typeof bootstrap !== 'undefined' ? 'Loaded' : 'NOT LOADED');
+
+            if (typeof bootstrap === 'undefined') {
+                console.error('Bootstrap JavaScript chưa được load!');
+
+                // Manual dropdown implementation
+                const dropdownButton = document.querySelector('#exportDropdown');
+                if (dropdownButton) {
+                    let isMenuOpen = false;
+
+                    dropdownButton.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        const menu = this.nextElementSibling;
+
+                        // Close all other dropdowns
+                        document.querySelectorAll('.dropdown-menu').forEach(m => {
+                            if (m !== menu) {
+                                m.classList.remove('show');
+                            }
+                        });
+
+                        // Toggle current dropdown
+                        if (isMenuOpen) {
+                            menu.classList.remove('show');
+                            isMenuOpen = false;
+                        } else {
+                            menu.classList.add('show');
+                            menu.style.position = 'absolute';
+                            menu.style.top = '100%';
+                            menu.style.right = '0';
+                            menu.style.left = 'auto';
+                            menu.style.zIndex = '9999';
+                            menu.style.display = 'block';
+                            isMenuOpen = true;
+                        }
+                    });
+
+                    // Prevent menu from closing when clicking inside
+                    const menu = dropdownButton.nextElementSibling;
+                    if (menu) {
+                        menu.addEventListener('click', function (e) {
+                            e.stopPropagation();
+                        });
+                    }
+                }
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function (e) {
+                    if (!e.target.closest('.dropdown')) {
+                        document.querySelectorAll('.dropdown-menu').forEach(menu => {
+                            menu.classList.remove('show');
+                        });
+                        isMenuOpen = false;
+                    }
+                });
+
+                return;
+            }
+
+            // Bootstrap dropdown initialization
+            const dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'));
+            const dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+                return new bootstrap.Dropdown(dropdownToggleEl, {
+                    boundary: 'viewport',
+                    display: 'dynamic'
+                });
+            });
+
+            console.log('Bootstrap dropdowns initialized:', dropdownList.length);
+        });
+    </script>
+}
+
+
+}
+

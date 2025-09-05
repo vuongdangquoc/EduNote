@@ -1,0 +1,60 @@
+﻿@page
+@model PRN231_WebApp.Pages.ReportSystemErrorModel
+@{
+    ViewData["Title"] = "Báo cáo lỗi hệ thống";
+}
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg)"></div>
+
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Báo lỗi</li>
+        </ul>
+        <h1 class="white-text">Báo lỗi</h1>
+        <h4 class="white-text text-center">Giúp chúng tôi cải thiện trang web tốt hơn</h4>
+    </div>
+</div>
+
+<div class="container p-3">
+    @if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == true)
+    {
+        <span class="text-success fw-bold mb-3">@TempData["Msg"]</span>
+    }
+    else if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == false)
+    {
+        <span class="text-danger fw-bold mb-3">@TempData["Msg"]</span>
+    }
+    <form method="post">
+        <div class="form-group mt-3">
+            <label>Bạn đang gặp vấn đề gì?:</label>
+            <textarea class="form-control" style="height: 150px" placeholder="Nhập mô tả vào đây" asp-for="@Model.ReportRequestDto.Description"></textarea>
+            <span class="text-danger fw-bold" asp-validation-for="@Model.ReportRequestDto.Description"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-3">Gửi báo cáo</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('input[name="ReportRequestDto.IsDocument"]').forEach(el => {
+            el.addEventListener("change", () => {
+                if(el.checked){
+                    switch(el.value){
+                        case "true": {
+                            document.getElementById("documentDropdown").style.display = "block";
+                            document.getElementById("flashcardSetDropdown").style.display = "none";
+                            break;
+                        }
+                        case "false": {
+                            document.getElementById("documentDropdown").style.display = "none";
+                            document.getElementById("flashcardSetDropdown").style.display = "block";
+                            break;
+                        }
+                    }
+                }
+            })
+        });
+    </script>
+}

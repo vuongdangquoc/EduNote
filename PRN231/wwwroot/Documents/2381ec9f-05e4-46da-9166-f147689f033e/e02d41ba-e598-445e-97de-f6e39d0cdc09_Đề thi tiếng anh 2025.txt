@@ -1,0 +1,419 @@
+{
+  "name": "Academic English Test A1-A2 - Introduction to Vietnam International Art Exhibition",
+  "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+  "testType": 5,
+  "questions": [
+    {
+      "questionText": "<b>Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions</b>:<br>a. This occasion, as a result, has made me more grateful to farmers and helped me understand what the saying “no pain, no gain” practically means.<br>b. It had, in fact, never occurred to me that farming would be so physically demanding.<br>c. I had to do the land ploughing, fertiliser spreading and grass uprooting in the burning summer heat.<br>d. Having hands-on experience on a farm for a fortnight really exhausted me, but at the same time made me more appreciative of farming.<br>e. Farming was such hard work that it made me sweat all the time and even lose a few kilos.",
+      "questionType": 1,
+      "optionA": "d – e – b – a – c",
+      "optionB": "d – b – c – e – a",
+      "optionC": "e – a – d – c – b",
+      "optionD": "e – c – a – b – d",
+      "correctOption": "B"
+    },
+    {
+      "questionText": "<b>Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions</b>:<br>a. Susan: I exercise regularly by jogging, swimming or doing martial arts. How about you?<br>b. Susan: That sounds great! I think daily exercise and a healthy diet are the key to staying healthy.<br>c. Louis: I do yoga at home every day, and I follow a low-fat diet.<br>d. Louis: You look awesome. What do you do to keep fit?<br>e. Louis: Absolutely! Physical well-being is essential for a happy life.",
+      "questionType": 1,
+      "optionA": "e – a – d – b – c",
+      "optionB": "c – b – e – a – d",
+      "optionC": "d – a – c – b – e",
+      "optionD": "c – a – d – b – e",
+      "correctOption": "C"
+    },
+    {
+      "questionText": "<b>Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions</b>:<br>a. Marvell has now become a more dynamic and prosperous city, offering greater opportunities for both residents and investors.<br>b. These vital improvements have notably boosted Marvell’s economy, fostering the growth of local businesses and attracting foreign investment.<br>c. To accommodate this growth, city planners have replaced the older terraced housing with modern high-rise buildings and expanded public facilities such as schools and hospitals.<br>d. Recognising the increasing traffic congestion, the city council has had the main roads widened and intelligent traffic monitoring system installed to optimise traffic flow.<br>e. Over the past decade, the city of Marvell has undergone a considerable transformation, experiencing an upsurge in population and an overload on the existing transport infrastructure.",
+      "questionType": 1,
+      "optionA": "a – b – d – e – c",
+      "optionB": "e – d – c – a – b",
+      "optionC": "a – d – b – c – e",
+      "optionD": "e – c – d – b – a",
+      "correctOption": "B"
+    },
+    {
+      "questionText": "<b>Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions</b>:<br>a. Mary: Thank you very much for your help!<br>b. John: Well, keep straight on to the roundabout, then take the second exit on the left. It’s a big building with a red roof on your right.<br>c. Mary: Excuse me, could you show me the way to the public library?",
+      "questionType": 1,
+      "optionA": "c – a – b",
+      "optionB": "a – c – b",
+      "optionC": "c – b – a",
+      "optionD": "a – b – c",
+      "correctOption": "C"
+    },
+    {
+      "questionText": "<b>Mark the letter A, B, C or D on your answer sheet to indicate the best arrangement of utterances or sentences to make a cohesive and coherent exchange or text in each of the following questions</b>:<br>Dear Mr Smith, <br>a. In case you have not received your chip-based card, contact our Customer Service at 0123247247.<br>b. This will automatically deactivate your magnetic stripe card, which can then be safely destroyed by your cutting it in half.<br>c. Your current magnetic stripe card expires on August 31st, whether the chip-based one is activated.<br>d. Should you have received the chip-based credit card, please use it instantly.<br>e. We would like to inform you that due to our operating system conversion, your magnetic stripe credit card has been replaced with a chip-based one, which has been on delivery to you.<br>Yours sincerely, XYZ Bank",
+      "questionType": 1,
+      "optionA": "e – a – b – d – c",
+      "optionB": "c – e – d – a – b",
+      "optionC": "e – d – b – c – a",
+      "optionD": "c – e – a – b – d",
+      "correctOption": "A"
+    }
+  ],
+  "readings": [
+    {
+      "title": "Vietnam International Art Exhibition 2025",
+      "content": "Taking place from July 25th to 29th at the International Centre for Exhibition in Hanoi, the Vietnam International Art Exhibition 2025 will showcase over 100 famous galleries (1) ___ are derived from global art capitals alongside Vietnam’s (2) ___ art institutions.<br><br>Visitors will gain exposure to a wide (3) ___ of oil paintings, sculptures, digital art, and mixed media, blending traditional and contemporary styles. The event will also feature live art demonstrations and insightful discussions (4) ___ by famous artists and curators, offering a deeper understanding of modern artistic trends.<br><br>This exhibition is a unique opportunity for (5) ___, investors, and art enthusiasts to discover emerging talents and (6) ___ some artworks. Don’t miss this incredible celebration of artistic expression!",
+      "description": "A brief overview of the Vietnam International Art Exhibition 2025, highlighting its art displays and events.",
+      "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+      "languageLevelId": "d439d678-633b-4894-8594-17b03f26e392",
+      "readingType": 1,
+      "questions": [
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 1:",
+          "questionType": 1,
+          "optionA": "whose",
+          "optionB": "whom",
+          "optionC": "who",
+          "optionD": "which",
+          "correctOption": "D"
+        },
+                {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 2:",
+          "questionType": 1,
+          "optionA": "flying",
+          "optionB": "leading",
+          "optionC": "heading",
+          "optionD": "reating",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 3:",
+          "questionType": 1,
+          "optionA": "range",
+          "optionB": "amount",
+          "optionC": "deal",
+          "optionD": "number",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 4:",
+          "questionType": 1,
+          "optionA": "holding",
+          "optionB": "have held",
+          "optionC": "be holding",
+          "optionD": "held",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 5:",
+          "questionType": 1,
+          "optionA": "collectively",
+          "optionB": "collective",
+          "optionC": "collection",
+          "optionD": "collectors",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 6:",
+          "questionType": 1,
+          "optionA": "pick up",
+          "optionB": "fill up",
+          "optionC": "come up",
+          "optionD": "get up",
+          "correctOption": "A"
+        }
+      ]
+    },
+    {
+      "title": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 7 to 14.",
+      "content": "The concept of project farming, where farmers come together to collaborate on large-scale agricultural projects, has gained significant traction, and modern technology keeps this collaboration on track. Advanced technologies such as GPS, sensors, drones, and data analytics are used to optimise agricultural practices. Additionally, the collected real-time data on soil conditions, weather patterns, and plant growth enables farmers to <b><u>accelerate</u></b> the decision-making process that maximises productivity while minimising resource wastage.<br><br>GPS technology allows farmers to precisely map out their fields and create customised planting plans. This ensures that seeds are sown at optimal locations based on soil characteristics and previous yield data. By avoiding areas with poor fertility, farmers can increase their overall crop yield. Cameras traps provide advance warnings of insects, so farmers do not have to treat the whole field. This, therefore, helps <b><u>curb</u></b> chemical runoff and save money for every party involved in the project.<br><br>Technology also plays a vital role in optimising irrigation practices for sustainable agriculture. Specialised equipment reports dryness hour by hour, and weather apps forecast rain for the week ahead. Automated valves give each zone exactly the water it <b><u>needs</u></b> and pause when clouds are approaching. This cuts pumping costs and protects groundwater while keeping the crop healthy. <b><u>On dry continents, such savings keep projects economically viable.</u></b><br><br>The digital trail does not stop at the farm gate. It follows platforms let project farmers, processors, and truck drivers input harvest weights, storage temperatures, and delivery times the moment they change, while blockchain records freeze each entry so customers can trust it. Analytic tools combine seasons of records to forecast demand, spot price opportunities, and mark weak points in the workflow. This allows project farmers to anticipate market demand, exploit resource allocation, and plan for potential challenges.",
+      "description": "An overview of project farming and the role of modern technology in enhancing agricultural practices.",
+      "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+      "languageLevelId": "d439d678-633b-4894-8594-17b03f26e392",
+      "readingType": 1,
+      "questions": [
+        {
+          "questionText": "Which of the following is NOT mentioned in paragraph 1 as a type of collected real-time data?",
+          "questionType": 1,
+          "optionA": "weather patterns",
+          "optionB": "soil conditions",
+          "optionC": "data analytics",
+          "optionD": "plant growth",
+          "correctOption": "C"
+        },
+        {
+          "questionText": "The word <b><u>accelerate</u></b> in paragraph 1 can be best replaced by",
+          "questionType": 1,
+          "optionA": "require",
+          "optionB": "guide",
+          "optionC": "speed",
+          "optionD": "install",
+          "correctOption": "C"
+        },
+        {
+          "questionText": "The word <b><u>curb</u></b> in paragraph 2 is OPPOSITE in meaning to",
+          "questionType": 1,
+          "optionA": "limit",
+          "optionB": "reduce",
+          "optionC": "monitor",
+          "optionD": "increase",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "The word <b><u>it</u></b> in paragraph 3 refers to",
+          "questionType": 1,
+          "optionA": "dryness",
+          "optionB": "equipment",
+          "optionC": "zone",
+          "optionD": "week",
+          "correctOption": "C"
+        },
+        {
+          "questionText": "Which of the following best paraphrases the underlined sentence in paragraph 3? <br><b><u>On dry continents, such savings keep projects economically viable.</u></b>",
+          "questionType": 1,
+          "optionA": "In places with hot weather, economic projects are possible with money saved from smart irrigation.",
+          "optionB": "Money saved thanks to smart irrigation maintains the economic practicality of projects in dry areas.",
+          "optionC": "Continents with dry climate are the most likely to enjoy financial benefits from smart irrigation projects.",
+          "optionD": "Projects in dry regions are feasible beacause of the huge budget gain from applying smart irrigation.",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Which of the following is TRUE according to paragraph 4?",
+          "questionType": 1,
+          "optionA": "Customers tend to find the entries frozen blockchain records untrustworthy.",
+          "optionB": "With the help of analytic tools, project farmers can anticipate market demand.",
+          "optionC": "Cloud platforms allow processors to predict demand for the following seasons.",
+          "optionD": "The digital trail would stop after the project partners have gathered their harvest.",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Which paragraph mentions real-time tracking of produce?",
+          "questionType": 1,
+          "optionA": "Paragraph 1",
+          "optionB": "Paragraph 2",
+          "optionC": "Paragraph 3",
+          "optionD": "Paragraph 4",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Which paragraph mentions a preventive measure against biological threats?",
+          "questionType": 1,
+          "optionA": "Paragraph 1",
+          "optionB": "Paragraph 2",
+          "optionC": "Paragraph 3",
+          "optionD": "Paragraph 4",
+          "correctOption": "B"
+        }
+      ]
+    },
+    {
+      "title": "Read the passage and mark the letter A, B, C or D on your answer sheet to indicate the best answer to each of the following questions from 20 to 29",
+      "content": "We are living through a boom in greenwashing – the strategic use of comforting environmental claims to disguise business-as-usual pollution. Picture a chief executive whose company emits millions of tonnes of CO₂. Genuine decarbonisation would require bruising boardroom discussions, huge capital outlays, and a complete redesign of the firm’s model. Far easier is to hire a creative agency to plaster products with labels such as “carbon-neutral” or “net-zero,” calming critics, investors, and even eco-conscious children while emissions continue unsolved.<br><br>This tactic meets consumers at every turn. Airline websites promise guilt-free flights, petrol pumps boast zero-impact fuel, and even supermarket bacon is marketed as net-zero. <b>[I]</b> Advertising trickery is ancient, yet today’s greenwashing – the practice of deliberately covering ongoing pollution in eco-friendly language – has flourished only recently. The expression surfaced in the 1980s amid oil spills and growing climate science, but the real explosion has come as public anxiety over global heating and biodiversity loss has intensified. Faced with mounting scrutiny, many boards prefer <b>glossy</b> PR to structural reform. Such corporate sleight of hand has become so pervasive that regulators in Europe and the United States are scrambling to tighten rules on environmental claims, yet enforcement still lags behind marketing creativity. <b>[II]</b> The fossil-fuel sector exemplifies the issue. After decades covertly sowing doubt about climate science, oil and gas giants have grasped that direct denial is reputationally toxic. <b><u>They</u></b> have therefore swapped their denial tactics for a “green” paint-sprayer, trumpeting token investments in renewables while expanding drilling.<br><br>Why does this matter? Greenwashing and climate denial share a core objective: to postpone the emission cuts urgently required to avert climate breakdown. <b>[III]</b> Whereas denial invites opposition, greenwashing lulls the public into believing problems are already solved. Under this collective illusion, pressure on high-emitting firms evaporates and the radical decisions needed to transform energy, transport, and food systems are delayed indefinitely. <b>[IV]</b> Greenwashing thus acts as a soothing lullaby, leading society toward ecological ruin with a tune of comforting half-truths. <u>Exposing this deception is essential if clichés are to be replaced by real, measurable emission cuts.</u></b>",
+      "description": "An overview of greenwashing, its tactics, and its impact on delaying necessary environmental reforms.",
+      "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+      "languageLevelId": "d439d678-633b-4894-8594-17b03f26e392",
+      "readingType": 1,
+      "questions": [
+        {
+          "questionText": "According to paragraph 1, genuine decarbonisation ____",
+          "questionType": 1,
+          "optionA": "is overlooked by corporations",
+          "optionB": "involves hiring an expert agency",
+          "optionC": "is costly and demanding",
+          "optionD": "physically injures those involved",
+          "correctOption": "C"
+        },
+        {
+          "questionText": "Which of the following best summarises paragraph 1?",
+          "questionType": 1,
+          "optionA": "The exponential growth of greenwashing is attributable to the environmental benefits the strategy brings to major emitters.",
+          "optionB": "Large-emission enterprises prefer “net-zero” or “carbon-neutral” tags on their offerings over genuine decarbonisation.",
+          "optionC": "Chief executives’ opinions are divided on whether or not genuine decarbonisation should be consistently implemented.",
+          "optionD": "The great pressure to soothe environmental claims urges high-emitting corporations to adopt greenwashing wisely.",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Which of the following is NOT stated as an example of greenwashed products or services?",
+          "questionType": 1,
+          "optionA": "net-zero bacon",
+          "optionB": "non-degradable electronics",
+          "optionC": "guilt-free flights",
+          "optionD": "zero-impact fuel",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "The word <b>glossy</b> in paragraph 2 most nearly means",
+          "questionType": 1,
+          "optionA": "appealing but superficial",
+          "optionB": "expensive but essential",
+          "optionC": "confusing but engaging",
+          "optionD": "costly but ineffective",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "The word <b><u>They</u></b> in paragraph 2 refers to",
+          "questionType": 1,
+          "optionA": "oil and gas giants",
+          "optionB": "the United States",
+          "optionC": "regulators in Europe",
+          "optionD": "rules on environmental claims",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "Which of the following best paraphrases the underlined sentence in paragraph 3? “<br><b><u>Exposing this deception is essential if clichés are to be replaced by real, measurable emission cuts.</u></b>”",
+          "questionType": 1,
+          "optionA": "Were it not for genuine efforts to reduce emissions, rhetoric about greenwashing could not be brought to light.",
+          "optionB": "Genuine efforts to reduce emissions cannot take the place of rhetoric without greenwashing being uncovered.",
+          "optionC": "Not until genuine efforts to cut down emissions are recognised could the truth about greenwashing be concealed.",
+          "optionD": "No sooner had empty resolutions minimised emissions than the plain truth about greenwashing was elucidated.",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "According to the passage, the adoption of “green” paint by fossil-fuel companies is mentioned as",
+          "questionType": 1,
+          "optionA": "a particular way to dispute the claims about environmental crisis",
+          "optionB": "a typical application of climate science",
+          "optionC": "a prompt response to public demand for eco-friendly products",
+          "optionD": "a specific example of greenwashing",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Which of the following can be inferred from the passage?",
+          "questionType": 1,
+          "optionA": "The profits that high-emitting firms reap from running a “green” marketing campaign provide them with resources to reinvest in renewable ventures.",
+          "optionB": "The perceived action created by greenwashing has stressed the urgency for meaningful regulatory and corporate changes to address climate change.",
+          "optionC": "Regulators have the necessary tools and resources to verify most environmental claims, which enables them to prevent misleading messages from reaching everyday consumers.",
+          "optionD": "Increased public concern about environmental issues, coupled with their complacency with “eco-friendly” labelled products, contributes to the rise of greenwashing.",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Where in the passage does the following sentence best fit? <br> \"Yet greenwashing is arguably more insidious.\"",
+          "questionType": 1,
+          "optionA": "[I]",
+          "optionB": "[II]",
+          "optionC": "[III]",
+          "optionD": "[IV]",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Which of the following best summarises the passage?",
+          "questionType": 1,
+          "optionA": "Greenwashing has now been pervading everyday products and services, raising customers' awareness of the urgent need to maintain sustainable developments.",
+          "optionB": "Major emitters have opted for open climate denials in preference to more sophisticated greenwashing to preserve profits and reputation instead of reforming their core operations.",
+          "optionC": "A new wave of greenwashing allows corporations to hide ongoing pollution behind reassuring eco-labels, diverting scrutiny from the rapid emission cuts considered vital by scientists.",
+          "optionD": "Greenwashing has significantly grown in its scale and sophistication since its emergence, attracting considerable attention of both the general public and policymakers worldwide.",
+          "correctOption": "C"
+        }
+      ]
+    },
+    {
+      "title": "Read the following passage and mark the letter A, B, C or D on your answer sheet to indicate the option that best fits each of the numbered blanks from 30 to 34.",
+      "content": "All holidays involve some element of risk, whether in the form of illness, bad weather, being unable to get what we want if we delay booking, or (30) ______. We ask ourselves what risks we would run if we went there, if there is a high likelihood of their occurrence, if the risks are avoidable and how significant the consequences would be.<br><br>Some tourists, of course, relish a degree of risk, as this gives an edge of excitement to the holiday, (31) ______. Others, however, are risk averse and will studiously avoid risk whenever possible. Clearly, the significance of the risk will be a key factor. (32) ______. The risk averse will book early, choose to return to the same resort and hotel they have visited, knowing its reliability, or book a package tour rather than travel independently.<br><br>(33) ______. There is evidence that much of the continuing reluctance shown by some tourists to seek information and make bookings through Internet providers can be attributed to, in part, the lack of face-to-face contact with a trusted – and, hopefully, expert – travel agent and, in part, (34) ______ in favour of the information provider.",
+      "description": "A discussion on the various risks associated with holiday planning and how tourists respond to them.",
+      "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+      "languageLevelId": "d439d678-633b-4894-8594-17b03f26e392",
+      "readingType": 1,
+      "questions": [
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 30:",
+          "questionType": 1,
+          "optionA": "what are the products we will be certainly seeing directly",
+          "optionB": "until we certainly see its products directly",
+          "optionC": "being uncertain about the product until seeing it directly",
+          "optionD": "for a certain product to be seen directly",
+          "correctOption": "C"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 31",
+          "questionType": 1,
+          "optionA": "but do not present any risks and barriers to tourism itself",
+          "optionB": "so the presence of risk is not in itself a barrier to tourism",
+          "optionC": "and tourism itself does not present any barriers or risks",
+          "optionD": "if the barrier of tourism itself is not in the presence of risk",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 32:",
+          "questionType": 1,
+          "optionA": "People, by contrast, will be far less concerned about the risk of crime than about that of poor weather",
+          "optionB": "As a result, there will be much less concern about the risk of poor weather than about the risk of crime",
+          "optionC": "As earlier mentioned, the risk of crime will be of much greater concern to people than that of poor weather",
+          "optionD": "Similarly, the concern about the risk of poor weather will be much greater than that about the risk of crime",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 33:",
+          "questionType": 1,
+          "optionA": "Customers also book their holidays by choosing the methods without risky factors",
+          "optionB": "Risk is also a factor in the methods chosen by customers to book their holidays",
+          "optionC": "Holidays are also booked after customers choose factors and methods without risk",
+          "optionD": "Also, the factors and methods that customers choose to book their holidays are risky",
+          "correctOption": "B"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 34:",
+          "questionType": 1,
+          "optionA": "The suspicion that information received through the Internet will be biased",
+          "optionB": "Thanks to the biased information received through the Internet with the suspicion",
+          "optionC": "Due to the Internet, through which biased and suspicious information is received",
+          "optionD": "The biased information received through the Internet will be suspicious",
+          "correctOption": "A"
+        }
+      ]
+    },
+    {
+      "title": "How to Live Your Life Actively",
+      "content": "If you are not naturally sporty, and finding ways to fit more activity into your daily life, here are several tips to help you make a routine (35) ______ being active:<br><br>Select a realistic exercise plan.<br><br>Track your progress using a health app (36) ______ a paper checklist.<br><br>Take every opportunity to do such strength-building activities as carrying (37) ______ and climbing the stairs.<br><br>Invite friends and (38) ______ family members to join in, and try (39) ______ everyone’s competitive side with challenges like seeing who can do the most steps or cover the most distance in a day.<br><br>Reward yourself with a treat like a favourite TV show if your plan works (40) ______ to maintain your motivation.",
+      "description": "A guide on incorporating more physical activity into daily life for non-sporty individuals.",
+      "languageId": "eb15bd30-5496-489b-9c77-1e6280682181",
+      "languageLevelId": "d439d678-633b-4894-8594-17b03f26e392",
+      "readingType": 1,
+      "questions": [
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 35: ...here are several steps to help you make a routine (35) ______ being active:",
+          "questionType": 1,
+          "optionA": "in",
+          "optionB": "to",
+          "optionC": "at",
+          "optionD": "of",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 36: Track your progress using a health app (36) ______ a paper checklist.",
+          "questionType": 1,
+          "optionA": "or",
+          "optionB": "nor",
+          "optionC": "so",
+          "optionD": "but",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 37: Take every opportunity to do such strength-building activities as carrying (37) ______ and climbing the stairs.",
+          "questionType": 1,
+          "optionA": "bags grocery heavy",
+          "optionB": "heavy bags grocery",
+          "optionC": "bags heavy grocery",
+          "optionD": "heavy grocery bags",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 38: Invite friends and (38) ______ family members to join in...",
+          "questionType": 1,
+          "optionA": "other",
+          "optionB": "the others",
+          "optionC": "another",
+          "optionD": "others",
+          "correctOption": "A"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 39: ...and try (39) ______ everyone’s competitive side with challenges...",
+          "questionType": 1,
+          "optionA": "comparing",
+          "optionB": "contrasting",
+          "optionC": "replacing",
+          "optionD": "engaging",
+          "correctOption": "D"
+        },
+        {
+          "questionText": "Choose the letter A, B, C, or D to indicate the best answer for question 40: Reward yourself with a treat like a favourite TV show if your plan works (40) ______ to maintain your motivation.",
+          "questionType": 1,
+          "optionA": "wonders",
+          "optionB": "legends",
+          "optionC": "values",
+          "optionD": "marvels",
+          "correctOption": "A"
+        }
+      ]
+    }
+  ]
+}

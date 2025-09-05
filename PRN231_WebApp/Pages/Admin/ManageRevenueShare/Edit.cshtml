@@ -1,0 +1,20 @@
+@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManageRevenueShare.EditModel
+@{
+    ViewData["Title"] = "Cập nhật chia sẻ doanh thu";
+}
+
+<h2>Cập nhật trạng thái</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Trạng thái</label>
+        <select asp-for="Input.StatusCode" class="form-select">
+            <option value="0">Pending</option>
+            <option value="1">Approved</option>
+            <option value="2">Rejected</option>
+        </select>
+    </div>
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a asp-page="Index" class="btn btn-secondary">Quay lại</a>
+</form>

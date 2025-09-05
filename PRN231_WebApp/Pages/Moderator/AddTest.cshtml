@@ -1,0 +1,166 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.AddTestModel
+@{
+    ViewData["Title"] = "Tạo bài kiểm tra";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Tạo bài kiểm tra</h2>
+
+    @* Hiển thị thông báo *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @error.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    }
+
+    <form method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label for="Test_Title" class="form-label">Tiêu đề:</label>
+            <input type="text" id="Test_Title" name="Test.Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label for="Test_Description" class="form-label">Mô tả:</label>
+            <input type="text" id="Test_Description" name="Test.Description" class="form-control" required />
+        </div>
+
+        @* Thời gian làm bài *@
+        <div class="mb-3">
+            <label class="form-label">Thời gian làm bài:</label>
+            <div class="d-flex gap-2">
+                <input type="number" min="0" id="Test_Hours" placeholder="Giờ" class="form-control" />
+                <input type="number" min="0" id="Test_Minutes" placeholder="Phút" class="form-control" />
+                <input type="number" min="0" id="Test_Seconds" placeholder="Giây" class="form-control" />
+            </div>
+        </div>
+
+        <input type="hidden" id="Test_DurationTimeInSecond" name="Test.DurationTimeInSecond" />
+
+        <div class="mb-3 form-check">
+            <input asp-for="Test.IsPremium" class="form-check-input" id="Test_IsPremium" />
+            <label asp-for="Test.IsPremium" class="form-check-label" for="Test_IsPremium"></label>
+        </div>
+
+        <hr />
+
+        <h3 class="mb-4">Danh sách câu hỏi</h3>
+        <div id="question-container">
+            <!-- Danh sách câu hỏi sẽ được render tại đây -->
+        </div>
+
+        <button type="button" onclick="addQuestion()" class="btn btn-outline-primary mt-3">+ Thêm câu hỏi</button>
+        <button type="submit" class="btn btn-primary mt-3">Tạo bài kiểm tra</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 🕒 Tính tổng số giây
+        function updateDurationInSeconds() {
+            const hours = parseInt(document.getElementById('Test_Hours').value) || 0;
+            const minutes = parseInt(document.getElementById('Test_Minutes').value) || 0;
+            const seconds = parseInt(document.getElementById('Test_Seconds').value) || 0;
+
+            const totalSeconds = (hours * 3600) + (minutes * 60) + seconds;
+            document.getElementById('Test_DurationTimeInSecond').value = totalSeconds;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('Test_Hours').addEventListener('input', updateDurationInSeconds);
+            document.getElementById('Test_Minutes').addEventListener('input', updateDurationInSeconds);
+            document.getElementById('Test_Seconds').addEventListener('input', updateDurationInSeconds);
+
+            addQuestion(); // Thêm mặc định 1 câu hỏi khi load
+        });
+
+        // 🧠 Logic thêm câu hỏi
+        let questionIndex = 0;
+
+        function addQuestion() {
+            const container = document.getElementById("question-container");
+
+            const questionBlock = document.createElement("div");
+            questionBlock.className = "question-block mb-4 p-3 border rounded bg-light";
+            questionBlock.setAttribute("data-index", questionIndex);
+
+            questionBlock.innerHTML = `
+                <div class="mb-3">
+                    <label class="form-label">Câu hỏi:</label>
+                    <input type="text" name="Test.Questions[${questionIndex}].QuestionText" class="form-control" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Loại câu hỏi:</label>
+                    <select name="Test.Questions[${questionIndex}].QuestionType" class="form-select question-type">
+                        <option value="1">Trắc nghiệm</option>
+                        <option value="2">Điền đáp án</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <div class="mc-fields">
+                        <label class="form-label">Đáp án trắc nghiệm:</label>
+                        <div class="d-flex flex-wrap gap-2">
+                            <label>A:</label>
+                            <input type="text" name="Test.Questions[${questionIndex}].OptionA" class="form-control" style="width: 100px;" />
+                            <label>B:</label>
+                            <input type="text" name="Test.Questions[${questionIndex}].OptionB" class="form-control" style="width: 100px;" />
+                            <label>C:</label>
+                            <input type="text" name="Test.Questions[${questionIndex}].OptionC" class="form-control" style="width: 100px;" />
+                            <label>D:</label>
+                            <input type="text" name="Test.Questions[${questionIndex}].OptionD" class="form-control" style="width: 100px;" />
+                        </div>
+                        <div class="mt-2">
+                            <label class="form-label">Đáp án đúng (A/B/C/D):</label>
+                            <input type="text" name="Test.Questions[${questionIndex}].CorrectOption" class="form-control" maxlength="1" style="width: 60px;" />
+                        </div>
+                    </div>
+
+                    <div class="essay-field" style="display: none;">
+                        <label class="form-label">Đáp án đúng:</label>
+                        <input type="text" name="Test.Questions[${questionIndex}].Answer" class="form-control" />
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(questionBlock);
+            initToggle(questionBlock);
+            questionIndex++;
+        }
+
+        function initToggle(block) {
+            const select = block.querySelector(".question-type");
+            const mc = block.querySelector(".mc-fields");
+            const essay = block.querySelector(".essay-field");
+
+            function toggle() {
+                if (select.value === "1") {
+                    mc.style.display = "block";
+                    essay.style.display = "none";
+                } else {
+                    mc.style.display = "none";
+                    essay.style.display = "block";
+                }
+            }
+
+            toggle(); // gọi lần đầu khi load
+            select.addEventListener("change", toggle);
+        }
+    </script>
+}

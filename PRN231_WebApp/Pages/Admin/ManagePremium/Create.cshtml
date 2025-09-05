@@ -1,0 +1,32 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManagePremium.CreateModel
+@{
+    ViewData["Title"] = "Tạo gói Premium mới";
+}
+
+<h2>Tạo gói Premium mới</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Premium.Name" class="form-label"></label>
+        <input asp-for="Premium.Name" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Premium.Description" class="form-label"></label>
+        <textarea asp-for="Premium.Description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Premium.Price" class="form-label"></label>
+        <input asp-for="Premium.Price" class="form-control" type="number" step="0.01" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Premium.Discount" class="form-label"></label>
+        <input asp-for="Premium.Discount" class="form-control" type="number" step="0.01" />
+    </div>
+    <div class="mb-3">
+        <label asp-for="Premium.ExpiredDate" class="form-label"></label>
+        <input asp-for="Premium.ExpiredDate" class="form-control" type="number" />
+    </div>
+    <button type="submit" class="btn btn-primary">Tạo</button>
+    <a asp-page="Index" class="btn btn-secondary">Quay lại</a>
+</form>

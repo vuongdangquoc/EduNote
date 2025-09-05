@@ -1,0 +1,36 @@
+﻿@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManagePremium.DetailsModel
+@{
+    ViewData["Title"] = "Chi tiết gói Premium";
+}
+
+<h2>Chi tiết gói Premium</h2>
+
+<div class="mb-3">
+    <label><strong>Tên:</strong></label>
+    <p>@Model.Premium.Name</p>
+</div>
+
+<div class="mb-3">
+    <label><strong>Mô tả:</strong></label>
+    <p>@Html.Raw(Model.Premium.Description)</p>
+</div>
+
+<div class="mb-3">
+    <label><strong>Giá:</strong></label>
+    <p>@Model.Premium.Price.ToString("N2", new System.Globalization.CultureInfo("vi-VN")) đ</p>
+</div>
+
+<div class="mb-3">
+    <label><strong>Giảm giá:</strong></label>
+    <p>@Model.Premium.Discount.ToString("N2", new System.Globalization.CultureInfo("vi-VN")) %</p>
+</div>
+
+<div class="mb-3">
+    <label><strong>Hạn sử dụng:</strong></label>
+    <p>@Model.Premium.ExpiredDate.ToString("dd/MM/yyyy") ngày</p>
+</div>
+
+
+<a asp-page="Edit" asp-route-id="@Model.Premium.Id" class="btn btn-warning">Chỉnh sửa</a>
+<a asp-page="Index" class="btn btn-secondary">Quay lại</a>

@@ -1,0 +1,143 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.EditTestModel
+@{
+    ViewData["Title"] = "Chỉnh sửa bài kiểm tra";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Chỉnh sửa bài kiểm tra</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @error.ErrorMessage
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    }
+
+    <form method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Tiêu đề:</label>
+            <input type="text" name="Test.Title" value="@Model.Test.Title" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mô tả:</label>
+            <input type="text" name="Test.Description" value="@Model.Test.Description" class="form-control" required />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Thời gian làm bài:</label>
+            <div class="d-flex gap-2">
+                <input type="number" id="durationHours" class="form-control" placeholder="Giờ" min="0" />
+                <input type="number" id="durationMinutes" class="form-control" placeholder="Phút" min="0" />
+                <input type="number" id="durationSeconds" class="form-control" placeholder="Giây" min="0" />
+            </div>
+            <input type="hidden" name="Test.DurationTimeInSecond" id="durationInSecond" value="@Model.Test.DurationTimeInSecond" />
+        </div>
+
+        <div class="mb-3 form-check">
+            <input asp-for="Test.IsPremium" class="form-check-input" />
+            <label asp-for="Test.IsPremium" class="form-check-label">Bài nâng cao</label>
+        </div>
+
+        <hr />
+        <h3>Câu hỏi</h3>
+        <div id="question-container">
+            <!-- Render bằng JavaScript -->
+        </div>
+        <button type="button" onclick="addQuestion()" class="btn btn-outline-primary mt-3">+ Thêm câu hỏi</button>
+        <button type="submit" class="btn btn-primary mt-3">Lưu thay đổi</button>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        const questions = @Html.Raw(Json.Serialize(Model.Test.Questions ?? new List<EditReadingModel.QuestionEditModel>()));
+        let questionIndex = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            if (questions.length === 0) addQuestion();
+            else questions.forEach(q => addQuestion(q));
+
+            // Hiển thị lại thời gian
+            const total = parseInt(document.getElementById("durationInSecond").value || "0");
+            document.getElementById("durationHours").value = Math.floor(total / 3600);
+            document.getElementById("durationMinutes").value = Math.floor((total % 3600) / 60);
+            document.getElementById("durationSeconds").value = total % 60;
+        });
+
+        function addQuestion(data = {}) {
+            const container = document.getElementById("question-container");
+            const block = document.createElement("div");
+            block.className = "question-block mb-4 p-3 border rounded";
+
+            block.innerHTML = `
+                <div class="mb-3">
+                    <label class="form-label">Câu hỏi:</label>
+                    <input type="text" name="Test.Questions[${questionIndex}].QuestionText" class="form-control" value="${data.questionText ?? ''}" required />
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Loại:</label>
+                    <select name="Test.Questions[${questionIndex}].QuestionType" class="form-select question-type">
+                        <option value="1" ${(data.questionType == 1 ? 'selected' : '')}>Trắc nghiệm</option>
+                        <option value="2" ${(data.questionType == 2 ? 'selected' : '')}>Điền đáp án</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <div class="mc-fields" style="display: ${data.questionType == 1 ? 'block' : 'none'}">
+                        <label class="form-label">Đáp án trắc nghiệm:</label>
+                        <input type="text" name="Test.Questions[${questionIndex}].OptionA" class="form-control mb-2" placeholder="A" value="${data.optionA ?? ''}" />
+                        <input type="text" name="Test.Questions[${questionIndex}].OptionB" class="form-control mb-2" placeholder="B" value="${data.optionB ?? ''}" />
+                        <input type="text" name="Test.Questions[${questionIndex}].OptionC" class="form-control mb-2" placeholder="C" value="${data.optionC ?? ''}" />
+                        <input type="text" name="Test.Questions[${questionIndex}].OptionD" class="form-control mb-2" placeholder="D" value="${data.optionD ?? ''}" />
+                        <input type="text" name="Test.Questions[${questionIndex}].CorrectOption" class="form-control" placeholder="Đáp án đúng (A/B/C/D)" maxlength="1" value="${data.correctOption ?? ''}" />
+                    </div>
+                    <div class="essay-field" style="display: ${data.questionType == 2 ? 'block' : 'none'}">
+                        <label class="form-label">Đáp án đúng:</label>
+                        <input type="text" name="Test.Questions[${questionIndex}].Answer" class="form-control" value="${data.answer ?? ''}" />
+                    </div>
+                </div>
+            `;
+
+            container.appendChild(block);
+
+            const select = block.querySelector(".question-type");
+            const mc = block.querySelector(".mc-fields");
+            const essay = block.querySelector(".essay-field");
+
+            select.addEventListener("change", () => {
+                if (select.value == "1") {
+                    mc.style.display = "block";
+                    essay.style.display = "none";
+                } else {
+                    mc.style.display = "none";
+                    essay.style.display = "block";
+                }
+            });
+
+            questionIndex++;
+        }
+
+        // Chuyển giờ/phút/giây thành tổng giây trước khi submit
+        document.querySelector("form").addEventListener("submit", function () {
+            const hours = parseInt(document.getElementById("durationHours").value) || 0;
+            const minutes = parseInt(document.getElementById("durationMinutes").value) || 0;
+            const seconds = parseInt(document.getElementById("durationSeconds").value) || 0;
+
+            const total = hours * 3600 + minutes * 60 + seconds;
+            document.getElementById("durationInSecond").value = total;
+        });
+    </script>
+}

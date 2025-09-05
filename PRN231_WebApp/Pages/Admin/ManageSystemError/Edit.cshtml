@@ -1,0 +1,49 @@
+﻿@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManageSystemError.EditModel
+
+@{
+    ViewData["Title"] = "Chỉnh sửa Report";
+}
+
+<h2>Chỉnh sửa Report</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Report.Id" />
+
+    <!-- Mô tả -->
+    <div class="mb-3">
+        <label asp-for="Report.Description" class="form-label">Mô tả</label>
+        <textarea asp-for="Report.Description" class="form-control" readonly></textarea>
+    </div>
+
+    <!-- Trạng thái -->
+    <div class="mb-3">
+        <label asp-for="Report.StatusCode" class="form-label">Trạng thái</label>
+        <select asp-for="Report.StatusCode" class="form-select"
+                asp-items="Model.StatusOptions">
+        </select>
+    </div>
+
+    <!-- Chọn Moderator -->
+    <div class="mb-3">
+        <label class="form-label">Moderator</label>
+        <select asp-for="Report.ModeratorId" class="form-select"
+                asp-items="Model.ModeratorOptions">
+        </select>
+    </div>
+
+    <!-- Ghi chú Moderator -->
+    <div class="mb-3">
+        <label class="form-label">Moderator Note</label>
+        <textarea asp-for="Report.ModeratorNote" class="form-control"></textarea>
+    </div>
+
+    <!-- Ngày cập nhật -->
+    <div class="mb-3">
+        <label asp-for="Report.UpdateAt" class="form-label">Ngày cập nhật</label>
+        <input asp-for="Report.UpdateAt" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+    <a asp-page="Index" class="btn btn-secondary">Quay lại</a>
+</form>

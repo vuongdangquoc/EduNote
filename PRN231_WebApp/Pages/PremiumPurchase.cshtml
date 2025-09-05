@@ -1,0 +1,177 @@
+@page
+@model PRN231_WebApp.Pages.PremiumPurchaseModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Gói Premium";
+}
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" />
+    <style>
+        .premium-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .premium-box {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .plans-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .plan-card {
+            background-color: #f8f9fa;
+            border: 2px solid #dee2e6;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+            .plan-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+            }
+
+        .plan-name {
+            font-size: 22px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .plan-price {
+            font-size: 28px;
+            color: #007bff;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .plan-original-price {
+            font-size: 16px;
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .plan-duration {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .plan-description {
+            font-size: 14px;
+            color: #666;
+            min-height: 70px;
+            margin-bottom: 20px;
+        }
+
+        .plan-card button {
+            background: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 6px;
+            border: none;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+
+            .plan-card button:hover {
+                background: #0056b3;
+            }
+
+        .alert {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+
+<!-- Background Section -->
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Gói Premium</li>
+        </ul>
+        <h1 class="white-text">Mua Gói Premium</h1>
+    </div>
+</div>
+
+<!-- Thông báo trạng thái thanh toán -->
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success text-center">
+        <strong>@TempData["Success"]</strong>
+    </div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger text-center">
+        <strong>@TempData["Error"]</strong>
+    </div>
+}
+
+
+<!-- Khu vực hiển thị gói premium -->
+<div class="section" id="premium-section">
+    <div class="container">
+        <div class="premium-header">
+            <h2>Chọn Gói Phù Hợp Với Bạn</h2>
+        </div>
+
+        <div class="premium-box">
+            <div class="plans-container">
+                @foreach (var plan in Model.PremiumPlans)
+                {
+                    var finalPrice = plan.Price * (1 - plan.Discount / 100);
+                    <form method="post" asp-page-handler="Purchase">
+                        <input type="hidden" name="planId" value="@plan.Id" />
+                        <input type="hidden" name="planName" value="@plan.Name" />
+
+                        <div class="plan-card">
+                            <div class="plan-name">@plan.Name</div>
+                            <div class="plan-price">
+                                @finalPrice.ToString("C", CultureInfo.GetCultureInfo("vi-VN"))
+                            </div>
+
+                            @if (plan.Discount > 0)
+                            {
+                                <div class="plan-original-price">
+                                    Giá gốc: @plan.Price.ToString("C", CultureInfo.GetCultureInfo("vi-VN"))
+                                </div>
+                            }
+
+                            <div class="plan-duration">Thời hạn: @plan.ExpiredDate ngày</div>
+                            <div class="plan-description">@Html.Raw(plan.Description)</div>
+                            <button type="submit">Mua ngay</button>
+                        </div>
+                    </form>
+                }
+            </div>
+        </div>
+    </div>
+</div>

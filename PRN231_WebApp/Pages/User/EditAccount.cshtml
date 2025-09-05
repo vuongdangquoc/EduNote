@@ -1,0 +1,82 @@
+﻿@page
+@model PRN231_WebApp.Pages.User.EditAccountModel
+@{
+    ViewData["Title"] = "Cập nhật tài khoản";
+}
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li>Cập nhật tài khoản</li>
+        </ul>
+        <h1 class="white-text">Cập nhật tài khoản</h1>
+    </div>
+</div>
+
+<div class="section" style="padding:100px 0; background:#f7f7f7;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="bg-white p-5 rounded shadow-lg">
+
+                    @if (Model.Message != null)
+                    {
+                        <div class="alert alert-success text-center">@Model.Message</div>
+                    }
+                    @if (Model.Error != null)
+                    {
+                        <div class="alert alert-danger text-center">@Model.Error</div>
+                    }
+
+                    <form method="post">
+                        <h4 class="mb-4">Thông tin chung</h4>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input asp-for="Email" class="form-control" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bank Account</label>
+                            <input asp-for="BankAccount" class="form-control" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Bank Number</label>
+                            <input asp-for="BankNumber" class="form-control" />
+                        </div>
+
+                        <hr />
+                        <h4 class="mb-3">Đổi mật khẩu</h4>
+
+                        @if (Model.HasPassword)
+                        {
+                            <div class="form-group">
+                                <label>Mật khẩu hiện tại</label>
+                                <input asp-for="CurrentPwd" type="password" class="form-control" />
+                            </div>
+                        }
+
+                        <div class="form-group">
+                            <label>Mật khẩu mới</label>
+                            <input asp-for="NewPwd" type="password" class="form-control" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Xác nhận mật khẩu mới</label>
+                            <input asp-for="ConfirmNewPwd" type="password" class="form-control" />
+                        </div>
+
+                        <button type="submit" class="main-button icon-button mt-4">Lưu thay đổi</button>
+                        <a asp-page="/Account" class="btn btn-link mt-4">Huỷ</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

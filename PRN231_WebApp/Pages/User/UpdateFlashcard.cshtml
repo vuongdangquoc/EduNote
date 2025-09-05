@@ -1,0 +1,140 @@
+@page
+@model PRN231_WebApp.Pages.User.UpdateFlashcardModel
+@{
+    ViewData["Title"] = "Sửa bộ thẻ ghi nhớ";
+}
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Thẻ của tôi</li>
+        </ul>
+        <h1 class="white-text">Sửa bộ thẻ ghi nhớ</h1>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center">Cập nhật bộ thẻ ghi nhớ</h2>
+
+    <form method="post" id="flashcardForm" class="card p-4 shadow-sm">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <!-- ✅ Bắt buộc để giữ lại Id khi POST -->
+        <input type="hidden" asp-for="FlashcardSet.Id" />
+
+        <div class="form-group mb-3">
+            <label asp-for="FlashcardSet.Title" class="form-label"></label>
+            <input asp-for="FlashcardSet.Title" class="form-control" />
+            <span asp-validation-for="FlashcardSet.Title" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="FlashcardSet.Description" class="form-label"></label>
+            <textarea asp-for="FlashcardSet.Description" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group mb-4">
+            <label asp-for="FlashcardSet.IsPublic" class="form-label"></label>
+            <select asp-for="FlashcardSet.IsPublic" class="form-select">
+                <option value="true">Công khai</option>
+                <option value="false">Riêng tư</option>
+            </select>
+        </div>
+
+        <hr class="my-4" />
+
+        <div id="flashcardsContainer">
+            @for (int i = 0; i < Model.FlashcardSet.Flashcards.Count; i++)
+            {
+                <div class="flashcard-item card mb-3 p-3 bg-light">
+                    <input type="hidden" asp-for="FlashcardSet.Flashcards[i].Id" />
+                    <input type="hidden" asp-for="FlashcardSet.Flashcards[i].SetId" />
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label asp-for="FlashcardSet.Flashcards[i].Term" class="form-label">Câu hỏi</label>
+                            <input asp-for="FlashcardSet.Flashcards[i].Term" class="form-control" />
+                            <span asp-validation-for="FlashcardSet.Flashcards[i].Term" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-5">
+                            <label asp-for="FlashcardSet.Flashcards[i].Definition" class="form-label">Đáp án</label>
+                            <input asp-for="FlashcardSet.Flashcards[i].Definition" class="form-control" />
+                            <span asp-validation-for="FlashcardSet.Flashcards[i].Definition" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-danger w-100" onclick="deleteFlashcard(this)">Xóa</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mb-4">
+            <button type="button" class="btn btn-outline-primary w-100 w-md-auto" onclick="addFlashcard()">+ Thêm thẻ</button>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-page="UserFlashcard" class="btn btn-secondary">Hủy</a>
+            <button type="submit" class="btn btn-primary">💾 Lưu flashcard</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        let flashcardIndex = @Model.FlashcardSet.Flashcards.Count;
+        const setId = "@Model.FlashcardSet.Id";
+
+        function addFlashcard() {
+            const container = document.getElementById("flashcardsContainer");
+
+            const html = `
+                <div class="flashcard-item card mb-3 p-3 bg-light">
+                    <input type="hidden" name="FlashcardSet.Flashcards[${flashcardIndex}].Id" value="00000000-0000-0000-0000-000000000000" />
+                    <input type="hidden" name="FlashcardSet.Flashcards[${flashcardIndex}].SetId" value="${setId}" />
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-5">
+                            <label for="FlashcardSet_Flashcards_${flashcardIndex}__Term" class="form-label">Câu hỏi</label>
+                            <input class="form-control" type="text" name="FlashcardSet.Flashcards[${flashcardIndex}].Term" id="FlashcardSet_Flashcards_${flashcardIndex}__Term" required />
+                        </div>
+                        <div class="col-md-5">
+                            <label for="FlashcardSet_Flashcards_${flashcardIndex}__Definition" class="form-label">Đáp án</label>
+                            <input class="form-control" type="text" name="FlashcardSet.Flashcards[${flashcardIndex}].Definition" id="FlashcardSet_Flashcards_${flashcardIndex}__Definition" required />
+                        </div>
+                        <div class="col-md-2">
+                            <button type="button" class="btn btn-danger w-100" onclick="deleteFlashcard(this)">Xóa</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.insertAdjacentHTML("beforeend", html);
+            flashcardIndex++;
+        }
+
+        function deleteFlashcard(button) {
+            const item = button.closest(".flashcard-item");
+            if (document.querySelectorAll(".flashcard-item").length > 1) {
+                item.remove();
+            } else {
+                alert("Phải có ít nhất một thẻ!");
+            }
+        }
+    </script>
+}

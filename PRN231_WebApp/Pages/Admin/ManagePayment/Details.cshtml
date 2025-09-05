@@ -1,0 +1,42 @@
+﻿@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManagePayment.DetailsModel
+
+@{
+    ViewData["Title"] = "Payment Details";
+}
+
+<h2>Payment Details</h2>
+
+@if (Model.Payment != null)
+{
+    <div class="card p-3">
+        <p><strong>User:</strong> @Model.Payment.UserName</p>
+        <p><strong>Premium:</strong> @(Model.Payment.PremiumName ?? "N/A")</p>
+        <p><strong>Document:</strong> @(Model.Payment.DocumentName ?? "N/A")</p>
+        <p><strong>Amount:</strong> @Model.Payment.PaymentAmount?.ToString("N0")</p>
+        <p><strong>Payment Type:</strong> @(Model.Payment.PaymentType == 1 ? "Premium" : "Document")</p>
+        <p>
+            <strong>Status:</strong>
+            @if (Model.Payment.Status == 1)
+            {
+                <span style="color: green;">Approved</span>
+            }
+            else if (Model.Payment.Status == 0)
+            {
+                <span style="color: orange;">Pending</span>
+            }
+            else if (Model.Payment.Status == -1)
+            {
+                <span style="color: red;">Rejected</span>
+            }
+        </p>
+        <p><strong>Created At:</strong> @Model.Payment.CreatedAt</p>
+        <p><strong>Redirect Url:</strong> <a href="@Model.Payment.RedirectUrl" target="_blank">@Model.Payment.RedirectUrl</a></p>
+    </div>
+
+    <a asp-page="./Index" class="btn btn-secondary mt-3">Back to List</a>
+}
+else
+{
+    <p class="text-danger">Payment not found!</p>
+}

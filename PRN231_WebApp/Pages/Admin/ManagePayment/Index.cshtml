@@ -1,0 +1,104 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManagePayment.IndexModel
+@{
+    ViewData["Title"] = "Manage Payments";
+}
+
+<h2>Quản lý Payments</h2>
+
+<!-- ✅ Search & Filter -->
+<form method="get" class="row mb-3">
+    <div class="col-md-3">
+        <input class="form-control" type="text" name="Keyword" value="@Model.Keyword" placeholder="Tìm theo tên..." />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="Status">
+            <option value="">-- Trạng thái --</option>
+        <option value="1" selected="@(Model.Status == 1)">✅ Approved</option>
+        <option value="0" selected="@(Model.Status == 0)">⏳ Pending</option>
+        <option value="-1" selected="@(Model.Status == -1)">❌ Rejected</option>
+    </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+<!-- ✅ Table -->
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>User</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model.Payments)
+        {
+            <tr>
+                <td>@p.UserName</td>
+                <td>@p.PaymentAmount?.ToString("N0")</td>
+                <td>
+                    @if (p.Status == 1)
+                    {
+                        <span class="text-success">Approved</span>
+                    }
+                    else if (p.Status == 0)
+                    {
+                        <span class="text-warning">Pending</span>
+                    }
+                    else if (p.Status == -1)
+                    {
+                        <span class="text-danger">Rejected</span>
+                    }
+                </td>
+                <td>@p.CreatedAt</td>
+                <td>
+                    <a asp-page="./Details" asp-route-id="@p.Id" class="btn btn-sm btn-info">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- ✅ Pagination -->
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <!-- Previous -->
+            <li class="page-item @(Model.PageNumber <= 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-PageNumber="@(Model.PageNumber - 1)"
+                   asp-route-Keyword="@Model.Keyword"
+                   asp-route-Status="@Model.Status">Previous</a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.PageNumber == i ? "active" : "")">
+                    <a class="page-link"
+                       asp-page="./Index"
+                       asp-route-PageNumber="@i"
+                       asp-route-Keyword="@Model.Keyword"
+                       asp-route-Status="@Model.Status">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.PageNumber >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-PageNumber="@(Model.PageNumber + 1)"
+                   asp-route-Keyword="@Model.Keyword"
+                   asp-route-Status="@Model.Status">Next</a>
+            </li>
+
+        </ul>
+    </nav>
+}
+
+

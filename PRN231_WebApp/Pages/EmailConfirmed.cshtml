@@ -1,0 +1,33 @@
+﻿@page
+@model PRN231_WebApp.Pages.EmailConfirmedModel
+@{
+    ViewData["Title"] = "Xác nhận Email";
+}
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li>Xác nhận Email</li>
+        </ul>
+        <h1 class="white-text">Xác nhận Email</h1>
+    </div>
+</div>
+
+<div class="section" style="padding: 100px 0; background-color: #f7f7f7;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="text-center p-5 bg-white rounded shadow-lg">
+                    <div style="font-size: 60px; color: #28a745;">
+                        <i class="fa fa-check-circle"></i>
+                    </div>
+                    <h2 class="mt-3 text-success">Xác nhận thành công!</h2>
+                    <p class="lead">Email của bạn đã được xác thực thành công. Bây giờ bạn có thể đăng nhập và sử dụng đầy đủ các tính năng.</p>
+                    <a href="/Login" class="main-button icon-button mt-4">Đến trang đăng nhập</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,159 @@
+@page
+@model PRN231_WebApp.Pages.ReadingDetailModel
+@{
+    ViewData["Title"] = Model.Reading.Title;
+}
+@Html.AntiForgeryToken()
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li><a asp-page="/Readings">Bài đọc</a></li>
+            <li>@Model.Reading.Title</li>
+        </ul>
+        <h1 class="white-text">@Model.Reading.Title</h1>
+    </div>
+</div>
+
+<div class="section py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Reading Content -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        @if (!string.IsNullOrEmpty(Model.Reading.ImageUrl))
+                        {
+                            <img src="@Model.Reading.ImageUrl" alt="@Model.Reading.Title" class="w-100 h-auto mb-3 rounded" />
+                        }
+                        <div class="prose max-w-none">
+                            @Html.Raw(Model.Reading.Content)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Questions Section -->
+            <div class="col-lg-6">
+                <div class="card shadow-sm mb-4">
+                    <div class="card-body">
+                        <h3 class="card-title mb-4">Câu hỏi luyện tập</h3>
+                        <div id="score-display" class="hidden text-center font-semibold text-success mb-4"></div>
+                        <div class="space-y-4">
+                            @{
+                                int index = 0;
+                                foreach (var question in Model.Reading.Questions)
+                                {
+                                    <div class="border rounded p-3 question-group" data-question="q_@question.Id">
+                                        <p class="font-medium mb-2">@(index + 1). @Html.Raw(question.QuestionText)</p>
+                                        @if (question.QuestionType == PRN231_WebApp.DTOs.Question.QuestionType.MultipleChoice)
+                                        {
+                                            foreach (var opt in new[] { "A", "B", "C", "D" })
+                                            {
+                                                var text = question.GetType().GetProperty($"Option{opt}")?.GetValue(question)?.ToString();
+                                                if (!string.IsNullOrEmpty(text))
+                                                {
+                                                    <label class="d-block mb-2">
+                                                        <input type="radio" name="q_@question.Id" class="me-2" value="@opt" /> @Html.Raw(text)
+                                                    </label>
+                                                }
+                                            }
+                                        }
+                                        else if (question.QuestionType == PRN231_WebApp.DTOs.Question.QuestionType.FillInBlank)
+                                        {
+                                            <input type="text" name="q_@question.Id" class="form-control" placeholder="Nhập câu trả lời" />
+                                            <p class="text-danger small mt-1 hidden incorrect-answer-text" id="incorrect-answer-q_@question.Id"><span></span></p>
+                                        }
+                                    </div>
+                                    index++;
+                                }
+                            }
+                        </div>
+                        <div class="mt-4 d-flex justify-content-center gap-3">
+                            <button onclick="submitAnswers()" class="btn btn-success">
+                                <i class="fas fa-check me-2"></i> Nộp bài
+                            </button>
+                            <button onclick="resetQuiz()" class="btn btn-secondary">
+                                <i class="fas fa-redo me-2"></i> Làm lại
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const correctAnswers = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.Reading.Questions.ToDictionary(q => $"q_{q.Id}", q => q.QuestionType == PRN231_WebApp.DTOs.Question.QuestionType.MultipleChoice ? q.CorrectOption : q.Answer)
+    ));
+
+        function normalizeText(text) {
+            return text.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+        }
+
+        function submitAnswers() {
+            let score = 0;
+            const total = Object.keys(correctAnswers).length;
+
+            document.querySelectorAll('input[type="radio"], input[type="text"]').forEach(input => input.disabled = true);
+
+            Object.keys(correctAnswers).forEach(q => {
+                const group = document.querySelector(`[data-question="${q}"]`);
+                const inputType = group.querySelector('input[type="radio"]') ? 'radio' : 'text';
+
+                if (inputType === 'radio') {
+                    const selected = group.querySelector(`input[name="${q}"]:checked`);
+                    const correct = group.querySelector(`input[value="${correctAnswers[q]}"]`);
+                    if (correct) correct.parentElement.classList.add('text-success', 'fw-bold');
+
+                    if (selected && selected.value === correctAnswers[q]) {
+                        score++;
+                    } else if (selected) {
+                        selected.parentElement.classList.add('text-danger', 'text-decoration-line-through');
+                    }
+                } else {
+                    const input = group.querySelector(`input[name="${q}"]`);
+                    const userAnswer = normalizeText(input.value);
+                    const correctAnswer = normalizeText(correctAnswers[q]);
+
+                    if (userAnswer === correctAnswer) {
+                        score++;
+                        input.classList.add('border-success');
+                    } else {
+                        input.classList.add('border-danger');
+                        const wrongText = group.querySelector(`#incorrect-answer-${q}`);
+                        if (wrongText) {
+                            wrongText.querySelector('span').textContent = `Đáp án đúng: ${correctAnswers[q]}`;
+                            wrongText.classList.remove('hidden');
+                        }
+                    }
+                }
+            });
+
+            const scoreDiv = document.getElementById('score-display');
+            scoreDiv.textContent = `Bạn đã trả lời đúng ${score}/${total} câu hỏi.`;
+            scoreDiv.classList.remove('hidden');
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input').forEach(input => {
+                if (input.type === 'radio') input.checked = false;
+                if (input.type === 'text') input.value = '';
+                input.disabled = false;
+                input.classList.remove('border-danger', 'border-success');
+            });
+
+            document.querySelectorAll('.incorrect-answer-text').forEach(el => el.classList.add('hidden'));
+            document.getElementById('score-display').classList.add('hidden');
+
+            document.querySelectorAll('.text-success, .text-danger, .text-decoration-line-through, .fw-bold').forEach(el => {
+                el.classList.remove('text-success', 'text-danger', 'text-decoration-line-through', 'fw-bold');
+            });
+        }
+    </script>
+}

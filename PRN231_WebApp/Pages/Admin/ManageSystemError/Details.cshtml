@@ -1,0 +1,43 @@
+﻿@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManageSystemError.DetailsModel
+
+@{
+    ViewData["Title"] = "Chi tiết Report";
+}
+
+<h2>Chi tiết Report</h2>
+
+<div class="card p-3">
+    <dl class="row">
+        <dt class="col-sm-3">Mô tả</dt>
+        <dd class="col-sm-9">@Model.Report.Description</dd>
+
+        <dt class="col-sm-3">Trạng thái</dt>
+        <dd class="col-sm-9">
+            @(Model.Report.StatusCode == 0 ? "Pending"
+                        : Model.Report.StatusCode == 1 ? "Approved"
+                        : Model.Report.StatusCode == -1 ? "Rejected"
+                        : "Unknown")
+        </dd>
+
+        <dt class="col-sm-3">Moderator</dt>
+        <dd class="col-sm-9">@(!string.IsNullOrEmpty(Model.Report.ModeratorName) ? Model.Report.ModeratorName : "Chưa gán")</dd>
+
+        <dt class="col-sm-3">Moderator Note</dt>
+        <dd class="col-sm-9">@(!string.IsNullOrEmpty(Model.Report.ModeratorNote) ? Model.Report.ModeratorNote : "-")</dd>
+
+        <dt class="col-sm-3">Ngày tạo</dt>
+        <dd class="col-sm-9">@Model.Report.CreatedAt.ToString("dd/MM/yyyy HH:mm")</dd>
+
+        <dt class="col-sm-3">Ngày cập nhật</dt>
+        <dd class="col-sm-9">
+            @(
+                        Model.Report.UpdateAt.HasValue
+                        ? Model.Report.UpdateAt.Value.ToString("dd/MM/yyyy HH:mm")
+                        : "-"
+                        )
+        </dd>
+    </dl>
+</div>
+
+<a asp-page="Index" class="btn btn-secondary mt-3">Quay lại</a>

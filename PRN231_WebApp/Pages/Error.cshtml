@@ -1,0 +1,32 @@
+﻿@page "{errorMessage?}"
+@model PRN231_WebApp.Pages.ErrorModel
+@{
+    ViewData["Title"] = "Lỗi truy cập";
+}
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li>Lỗi</li>
+        </ul>
+        <h1 class="white-text">Lỗi truy cập</h1>
+    </div>
+</div>
+
+<div class="section" style="padding:100px 0; background:#f7f7f7;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="bg-white p-5 rounded shadow-lg text-center">
+                    <h3 class="text-danger mb-4">⚠️ Cảnh báo truy cập</h3>
+                    <p class="lead">
+                        @Model.ErrorMessage
+                    </p>
+                    <a asp-page="/Index" class="main-button mt-4">Quay về trang chủ</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

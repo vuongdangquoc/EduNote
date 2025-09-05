@@ -1,0 +1,32 @@
+﻿@page "{id:guid}"
+@model PRN231_WebApp.Pages.Admin.ManageRevenueShare.DetailsModel
+@{
+    ViewData["Title"] = "Chi tiết chia sẻ doanh thu";
+}
+
+<h2>Chi tiết chia sẻ doanh thu</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Tài liệu:</strong> @Model.Item.DocumentTitle</p>
+        <p><strong>Người dùng:</strong> @Model.Item.Username</p>
+        <p><strong>Số tiền:</strong> @Model.Item.Amount.ToString("N0")</p>
+        <p>
+            <strong>Trạng thái:</strong>
+            @{
+                var status = Model.Item.StatusCode switch
+                {
+                    0 => "Pending",
+                    1 => "Approved",
+                    2 => "Rejected",
+                    _ => "Unknown"
+                };
+            }
+            @status
+        </p>
+        <p><strong>Ngày tạo:</strong> @Model.Item.CreatedAt.ToString("dd/MM/yyyy")</p>
+        <p><strong>Đã chi trả lúc:</strong> @(Model.Item.PaidAt?.ToString("dd/MM/yyyy") ?? "Chưa có")</p>
+    </div>
+</div>
+
+<a asp-page="Index" class="btn btn-secondary mt-3">Quay lại</a>

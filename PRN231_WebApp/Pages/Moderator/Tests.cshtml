@@ -1,0 +1,66 @@
+@page
+@model PRN231_WebApp.Pages.Moderator.TestsModel
+@{
+    ViewData["Title"] = "Danh sách bài kiểm tra";
+    Layout = "_ModeratorLayout";
+}
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center my-4">
+        <h2 class="text-primary">
+            <i class="bi bi-journal-text"></i> Danh sách bài kiểm tra
+        </h2>
+        <a asp-page="/Moderator/AddTest" class="btn btn-success">
+            <i class="bi bi-plus-circle me-1"></i> Thêm bài kiểm tra
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Tiêu đề</th>
+                    <th>Ngày tạo</th>
+                    <th>Trạng thái</th>
+                    <th style="width: 120px;">Hành động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Tests != null && Model.Tests.Any())
+                {
+                    foreach (var reading in Model.Tests)
+                    {
+                        <tr>
+                            <td>@reading.Title</td>
+                            <td>@reading.CreatedAt.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <span class="badge bg-@GetAccessTypeColor(reading.IsPremium)">
+                                    @(reading.IsPremium ? "Premium" : "Free")
+                                </span>
+                            </td>
+                            <td>
+                                <a asp-page="/Moderator/EditTest" asp-route-id="@reading.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil-square"></i> Sửa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="4" class="text-center text-muted">Không có bài nào.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@functions {
+    // Nếu IsPremium = true → màu vàng, ngược lại màu xanh
+    string GetAccessTypeColor(bool isPremium)
+    {
+        return isPremium ? "warning" : "success";
+    }
+}

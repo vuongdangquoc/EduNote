@@ -1,0 +1,125 @@
+﻿@page
+@model PRN231_WebApp.Pages.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(./img/page-background.jpg)"></div>
+
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="/Index">Trang chủ</a></li>
+            <li>Đăng ký</li>
+        </ul>
+        <h1 class="white-text">Trang đăng ký</h1>
+    </div>
+</div>
+
+<div id="register" class="section" style="padding: 100px 0; background: #f7f7f7;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="section-header text-center">
+                    <h2>Chào mừng !!</h2>
+                    <p class="lead">Đăng ký để xem nhiều bài học hơn mỗi ngày</p>
+                </div>
+
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger text-center">@Model.ErrorMessage</div>
+                }
+
+                @if (ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-danger text-center">
+                        @foreach (var error in ModelState.Values.SelectMany(v => v.Errors))
+                        {
+                            <p>@error.ErrorMessage</p>
+                        }
+                    </div>
+                }
+
+                <form id="registerForm" method="post" class="register-form" style="background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);">
+                    <div class="form-group">
+                        <label asp-for="RegisterRequest.Username">Tên đăng nhập</label>
+                        <input asp-for="RegisterRequest.Username" class="form-control" required />
+                        <span asp-validation-for="RegisterRequest.Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RegisterRequest.Email">Email</label>
+                        <input asp-for="RegisterRequest.Email" class="form-control" type="email" required />
+                        <span asp-validation-for="RegisterRequest.Email" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RegisterRequest.Password">Mật khẩu</label>
+                        <input asp-for="RegisterRequest.Password" id="password" class="form-control" type="password" required />
+                        <span asp-validation-for="RegisterRequest.Password" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="RegisterRequest.ConfirmPassword">Xác nhận mật khẩu</label>
+                        <input asp-for="RegisterRequest.ConfirmPassword" id="confirmPwd" class="form-control" type="password" required />
+                        <span asp-validation-for="RegisterRequest.ConfirmPassword" class="text-danger"></span>
+                    </div>
+
+                    <div id="pwdHint" class="text-danger text-center mb-2"></div>
+
+                    <button id="submitBtn" type="submit" class="main-button icon-button btn-block" style="width: 100%; margin-top: 20px;">Đăng ký</button>
+
+                    <div class="text-center" style="margin: 20px 0;">
+                        <span>Hoặc đăng ký với</span>
+                    </div>
+
+                    <div class="row text-center">
+                        <div class="col-md-12">
+                            <a href="/google-login" class="btn btn-danger">Đăng nhập với Google</a>
+                        </div>
+                        @* <div class="col-md-6">
+                        <a href="#" class="btn btn-primary btn-block"><i class="fa fa-facebook"></i> Facebook</a>
+                        </div> *@
+                    </div>
+
+                    <div class="text-center" style="margin-top: 20px;">
+                        <a asp-page="/Login">Bạn đã có tài khoản? Đăng nhập ngay</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const strongPwd = /^(?=.*[A-Za-z])(?=.*\d).{8,}$/;
+
+    const pwdInput = document.getElementById('password');
+    const confirmInp = document.getElementById('confirmPwd');
+    const hint = document.getElementById('pwdHint');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function validate() {
+        const pwd = pwdInput.value,
+            rep = confirmInp.value;
+
+        if (!strongPwd.test(pwd)) {
+            hint.innerText = "Mật khẩu phải ≥8 ký tự và có cả chữ lẫn số.";
+            submitBtn.disabled = true;
+        } else if (rep && pwd !== rep) {
+            hint.innerText = "Mật khẩu nhập lại không khớp.";
+            submitBtn.disabled = true;
+        } else {
+            hint.innerText = "";
+            submitBtn.disabled = false;
+        }
+    }
+
+    pwdInput.addEventListener('input', validate);
+    confirmInp.addEventListener('input', validate);
+
+    document.getElementById('registerForm').addEventListener('submit', e => {
+        validate();
+        if (submitBtn.disabled) e.preventDefault();
+    });
+</script>

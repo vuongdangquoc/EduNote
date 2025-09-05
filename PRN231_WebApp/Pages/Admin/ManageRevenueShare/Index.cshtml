@@ -1,0 +1,413 @@
+@page
+@model PRN231_WebApp.Pages.Admin.ManageRevenueShare.IndexModel
+@using System.Globalization
+@using PRN231_WebApp.DTOs.Enums
+@{
+    ViewData["Title"] = "Quản lý chia sẻ doanh thu";
+    var culture = new CultureInfo("vi-VN");
+}
+
+<!-- Thêm Chart.js và Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<h2 class="text-xl font-bold mb-3 text-primary">Thống kê chia sẻ doanh thu</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mb-3" role="alert">@TempData["Error"]</div>
+}
+
+<!-- Form lọc -->
+<form method="post" class="mb-4">
+    <div class="row g-2">
+        <div class="col-12 col-sm-6 col-md-3">
+            <label asp-for="Filter.FromDate" class="form-label">Từ ngày</label>
+            <input asp-for="Filter.FromDate" type="date" class="form-control form-control-sm" />
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+            <label asp-for="Filter.ToDate" class="form-label">Đến ngày</label>
+            <input asp-for="Filter.ToDate" type="date" class="form-control form-control-sm" />
+        </div>
+        <div class="col-12 col-sm-6 col-md-3">
+            <label asp-for="Filter.StatusCode" class="form-label">Trạng thái</label>
+            <select asp-for="Filter.StatusCode" class="form-control form-control-sm">
+                <option value="">Tất cả</option>
+                <option value="@((int)PRN231_WebApp.DTOs.Enums.StatusCode.Pending)">Chờ xử lý</option>
+                <option value="@((int)PRN231_WebApp.DTOs.Enums.StatusCode.Approved)">Đã xử lý</option>
+                <option value="@((int)PRN231_WebApp.DTOs.Enums.StatusCode.Rejected)">Bị từ chối</option>
+            </select>
+        </div>
+        <div class="col-12 col-sm-6 col-md-3 d-flex align-items-end flex-wrap gap-2">
+            <button type="submit" class="btn btn-primary btn-sm flex-fill">Lọc</button>
+            <button type="submit" asp-page-handler="ExportExcel" class="btn btn-success btn-sm flex-fill">Xuất Excel</button>
+            <button type="submit" asp-page-handler="ClearFilter" class="btn btn-secondary btn-sm flex-fill">Xóa hết filter</button>
+        </div>
+    </div>
+</form>
+
+<h3 class="text-lg font-semibold mb-3 text-dark">Một vài thống kê quan trọng</h3>
+
+<!-- Thống kê (Dashboard Cards) -->
+<div class="dashboard-grid mb-4">
+    <div class="card">
+        <div class="card-icon bg-primary text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h11A1.5 1.5 0 0 1 15 2.5v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 13.5v-11z" />
+            </svg>
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Tổng giao dịch</h3>
+            <p class="card-value">@Model.Report.TotalCount</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon bg-success text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z" />
+            </svg>
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Tổng tiền thu về</h3>
+            <p class="card-value">@((Model.Statistics.TotalPaidAmount + Model.Statistics.TotalUnpaidAmount).ToString("N0", culture)) ₫</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon bg-info text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z" />
+            </svg>
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Đã thanh toán vào ví</h3>
+            <p class="card-value">@Model.Statistics.TotalPaidAmount.ToString("N0", culture) ₫</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon bg-warning text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z" />
+                <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z" />
+            </svg>
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Chưa / Không thanh toán</h3>
+            <p class="card-value">@Model.Statistics.TotalUnpaidAmount.ToString("N0", culture) ₫</p>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-icon bg-danger text-white">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M3 2a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V2zm6 11a2 2 0 1 0-4 0 2 2 0 0 0 4 0z" />
+            </svg>
+        </div>
+        <div class="card-content">
+            <h3 class="card-title">Người bán hàng đầu</h3>
+            <p class="card-value">@Model.Statistics.TopSellerUsername</p>
+        </div>
+    </div>
+</div>
+
+<!-- Biểu đồ -->
+<div class="card mb-4">
+    <div class="card-content">
+        <h3 class="card-title">Thống kê doanh thu</h3>
+        <canvas id="revenueChart" height="80"></canvas>
+    </div>
+</div>
+
+<!-- Bảng dữ liệu -->
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Tài liệu</th>
+                <th>Người bán</th>
+                <th>Tiền</th>
+                <th>Ngày tạo</th>
+                <th>Trạng thái</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Report.Items)
+            {
+                <tr>
+                    <td>@item.DocumentTitle</td>
+                    <td>@item.Username</td>
+                    <td>@item.Amount.ToString("N0", culture) ₫</td>
+                    <td>
+                        @(item.CreatedAt.HasValue
+                            ? item.CreatedAt.Value.ToLocalTime().ToString("dd/MM/yyyy")
+                            : "N/A")
+                    </td>
+                    <td>
+                        @switch (item.StatusCode)
+                        {
+                            case PRN231_WebApp.DTOs.Enums.StatusCode.Pending:
+                                <span class="badge bg-warning text-dark">Đang chờ xử lý</span>
+                                break;
+                            case PRN231_WebApp.DTOs.Enums.StatusCode.Approved:
+                                <span class="badge bg-success">Đã xử lý xong</span>
+                                break;
+                            case PRN231_WebApp.DTOs.Enums.StatusCode.Rejected:
+                                <span class="badge bg-danger">Bị từ chối</span>
+                                break;
+                            default:
+                                <span class="badge bg-dark">Không xác định</span>
+                                break;
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Phân trang -->
+@{
+    var totalPages = (int)Math.Ceiling((double)Model.Report.TotalCount / Model.Report.PageSize);
+    var currentPage = Model.Report.Page;
+}
+@if (totalPages > 1)
+{
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item @(currentPage == 1 ? "disabled" : "")">
+                <a class="page-link" href="?page=@(currentPage - 1)&pageSize=@Model.Filter.PageSize&fromDate=@Model.Filter.FromDate?.ToString("yyyy-MM-dd")&toDate=@Model.Filter.ToDate?.ToString("yyyy-MM-dd")&statusCode=@((int?)Model.Filter.StatusCode)">Trước</a>
+            </li>
+            @for (var i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == currentPage ? "active" : "")">
+                    <a class="page-link" href="?page=@i&pageSize=@Model.Filter.PageSize&fromDate=@Model.Filter.FromDate?.ToString("yyyy-MM-dd")&toDate=@Model.Filter.ToDate?.ToString("yyyy-MM-dd")&statusCode=@((int?)Model.Filter.StatusCode)">@i</a>
+                </li>
+            }
+            <li class="page-item @(currentPage == totalPages ? "disabled" : "")">
+                <a class="page-link" href="?page=@(currentPage + 1)&pageSize=@Model.Filter.PageSize&fromDate=@Model.Filter.FromDate?.ToString("yyyy-MM-dd")&toDate=@Model.Filter.ToDate?.ToString("yyyy-MM-dd")&statusCode=@((int?)Model.Filter.StatusCode)">Sau</a>
+            </li>
+        </ul>
+    </nav>
+}
+
+<!-- CSS tùy chỉnh -->
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 0.9rem;
+    }
+
+    .dashboard-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+        margin-bottom: 16px;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .card {
+        background: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        flex: 0 0 180px;
+        min-width: 180px;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+    .card-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 8px;
+        transition: transform 0.2s ease;
+    }
+
+    .card:hover .card-icon {
+        transform: scale(1.1);
+    }
+
+    .card-content {
+        flex: 1;
+    }
+
+    .card-title {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-bottom: 3px;
+        font-weight: 500;
+    }
+
+    .card-value {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #343a40;
+        margin: 0;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .table {
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        min-width: 600px;
+    }
+
+    .thead-dark {
+        background-color: #343a40;
+        color: #ffffff;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .badge {
+        font-size: 0.75em;
+        padding: 4px 8px;
+        border-radius: 10px;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+        min-width: 80px;
+        height: 32px;
+        line-height: 1.4;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        font-size: 0.85rem;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        min-width: 80px;
+        height: 32px;
+        line-height: 1.4;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        font-size: 0.85rem;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+    .btn-secondary {
+        background-color: #6c757d;
+        border-color: #6c757d;
+        min-width: 80px;
+        height: 32px;
+        line-height: 1.4;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            border-color: #545b62;
+            transform: translateY(-2px);
+        }
+
+    .btn-xs {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        border-radius: 0.2rem;
+        min-width: 50px;
+    }
+
+    .action-buttons {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 0.25rem;
+        white-space: nowrap;
+    }
+
+    .ms-2 {
+        margin-left: 0.5rem;
+    }
+
+    .me-1 {
+        margin-right: 0.25rem;
+    }
+
+    .gap-2 {
+        gap: 0.5rem;
+    }
+</style>
+
+<!-- Script Chart.js -->
+<script>
+    const ctx = document.getElementById('revenueChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Đã thanh toán', 'Chưa thanh toán'],
+            datasets: [{
+                label: 'Doanh thu (VND)',
+                data: [@Model.Statistics.TotalPaidAmount, @Model.Statistics.TotalUnpaidAmount],
+                backgroundColor: ['#36b9cc', '#f6c23e'],
+                borderColor: ['#2c9faf', '#e0a800'],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function (value) {
+                            return value.toLocaleString('vi-VN') + ' ₫';
+                        }
+                    }
+                }
+            },
+            plugins: {
+                legend: {
+                    display: false
+                },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            return context.dataset.label + ': ' + context.parsed.y.toLocaleString('vi-VN') + ' ₫';
+                        }
+                    }
+                }
+            }
+        }
+    });
+</script>

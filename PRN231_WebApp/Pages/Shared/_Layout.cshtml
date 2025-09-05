@@ -1,0 +1,157 @@
+@using Microsoft.AspNetCore.Http
+@using System.Security.Claims
+@{
+
+    var username = Context.Session.GetString("Username");
+    var isAuthenticated = User?.Identity?.IsAuthenticated ?? false;
+
+    string role = User.FindFirst(ClaimTypes.Role)?.Value ?? "Guest";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>@ViewData["Title"] - PRN231_WebApp</title>
+    <link rel="stylesheet" href="~/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+    <link rel="stylesheet" href="~/css/style.css" />
+    <style>
+        .navbar-nav .nav-buttons {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        }
+
+        .nav-buttons .btn {
+        padding: 6px 14px;
+        font-size: 14px;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        }
+
+        .btn-orange {
+        background-color: #fd7e14;
+        color: white;
+        border: none;
+        }
+
+        .btn-orange:hover {
+        background-color: #e86c0f;
+        transform: translateY(-1px);
+        }
+
+        .dropdown-user {
+        position: relative;
+        }
+
+        .dropdown-toggle {
+        background-color: #6c757d;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 6px 14px;
+        cursor: pointer;
+        }
+
+        .dropdown-menu {
+        position: absolute;
+        top: 100%;
+        right: 0;
+        background-color: white;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        min-width: 160px;
+        z-index: 1000;
+        display: none;
+        }
+
+        .dropdown-menu a {
+        display: block;
+        padding: 10px 15px;
+        color: orange;
+        text-decoration: none;
+        }
+
+        .dropdown-menu a:hover {
+        background-color: #f1f1f1;
+        }
+
+        .dropdown-user:hover .dropdown-menu {
+        display: block;
+        }
+    </style>
+</head>
+<body>
+    <header id="header">
+        <nav class="container navbar navbar-expand-lg">
+            <div class="container">
+                <a class="navbar-brand" href="/Index">
+                    <img src="~/img/logo-alt.png" alt="logo">
+                </a>
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item"><a class="nav-link" asp-page="/Index">Trang chủ</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Flashcards">Flashcards</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Documents/Index">Tài liệu</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/TestPractice">Kiểm tra</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-page="/Readings">Luyện đọc</a></li>
+                    @if (role.Equals("Moderator"))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-page="/Moderator/ManageUserReport">Q.lý báo cáo</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-page="/ManageUsers">Q.lý người dùng</a></li>
+                    }else if (role.Equals("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link" asp-page="/ManageUsers">Q.lý người dùng</a></li>
+                    }
+                    <li class="nav-item"><a class="nav-link" asp-page="/PremiumPurchase">Nâng cấp</a></li>
+                    <li class="nav-buttons">
+                        @if (isAuthenticated || !string.IsNullOrEmpty(username))
+                        {
+                            <div class="dropdown">
+                                <div class="dropdown-user">
+                                    <button class="dropdown-toggle">
+                                        Xin chào, @(isAuthenticated ? User.Identity.Name : username)
+                                    </button>
+                                    <div class="dropdown-menu text-start">
+                                        <a href="/User/account">Tài khoản</a>
+                                        <a href="/user/depositwallet">Nạp tiền</a>
+                                        <a href="/User/UserFlashcard">Thẻ của tôi</a>
+                                        <a href="/MyDocuments">Tài liệu của tôi</a>
+                                        <a href="/Documents/Create">Tao Tài liệu </a>
+                                        <a href="/User/UserTransaction">Lịch sử giao dịch </a>
+                                        <a href="/logout">Đăng xuất</a>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <a href="/login" class="btn btn-orange">Đăng nhập</a>
+                            <a href="/register" class="btn btn-orange">Đăng ký</a>
+                        }
+                    </li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <div class="">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="position-sticky bottom-0 text-center pt-3 pb-3 mt-4">
+        <span>© Copyright 2025. All Rights Reserved. | This template is made with <i class="fa fa-heart-o"></i> by <b>Group 1 - SE1861.</b></span>
+
+        @if (ViewBag.Report == null)
+        {
+            <a class="text-link" asp-page="ReportSystemError">Gửi phản hồi</a>
+        }
+    </footer>
+
+    <script src="~/js/jquery.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/site.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

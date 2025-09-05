@@ -1,0 +1,143 @@
+﻿@page
+@model PRN231_WebApp.Pages.Moderator.ManageUserReportModel
+@{
+    ViewData["Title"] = "Quản lý báo cáo người dùng";
+    Layout = "_Layout";
+}
+<div class="section">
+    <div class="bg-image bg-parallax overlay" style="background-image:url(../img/page-background.jpg)"></div>
+
+    <div class="container text-center">
+        <ul class="hero-area-tree">
+            <li><a asp-page="Index">Trang chủ</a></li>
+            <li>Quản lý báo cáo</li>
+        </ul>
+        <h1 class="white-text">Quản lý báo cáo người dùng</h1>
+        <h4 class="white-text text-center">Quản lý báo cáo về bộ thẻ, tài liệu</h4>
+    </div>
+</div>
+<div class="container p-3">
+    @if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == true)
+    {
+        <div class="text-success fw-bold text-center mb-3">@TempData["Msg"]</div>
+    }
+    else if (TempData["IsSuccess"] != null && (bool)TempData["IsSuccess"] == false)
+    {
+        <span class="text-danger fw-bold text-center mb-3">@TempData["Msg"]</span>
+    }
+
+    <table class="table table-bordered table-striped text-center">
+        <thead>
+            <tr>
+                <th width="180">Tên người dùng</th>
+                <th width="200">Tên bộ thẻ/tài liệu</th>
+                <th>Chi tiết</th>
+                <th width="150">Trạng thái</th>
+                <th width="130">Gỡ nội dung</th>
+                <th width="120">Đánh dấu</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var report in Model.Reports)
+            {
+                int index = Model.Reports.IndexOf(report);
+                <tr>
+                    <td id="username_@index">@report.Username</td>
+                    @if (report.IsDocument)
+                    {
+                        <td><i class="fa fa-file"></i>&nbsp;@report.ContentTitle</td>
+                    }
+                    else
+                    {
+                        <td><i class="fa fa-address-card"></i>&nbsp;@report.ContentTitle</td>
+                    }
+                    <td>@report.Description</td>
+                    @switch (report.StatusCode)
+                    {
+                        case DTOs.Enums.StatusCode.Pending:
+                            <td class="fw-bold text-info">Đang xử lý</td>
+                            break;
+                        case DTOs.Enums.StatusCode.Approved:
+                            <td class="fw-bold text-success">Đã xóa nội dung</td>
+                            break;
+                        case DTOs.Enums.StatusCode.Rejected:
+                            <td class="fw-bold text-danger">Báo cáo láo</td>
+                            break;
+                    }
+                    @if (report.StatusCode == DTOs.Enums.StatusCode.Pending)
+                    {
+                        <td>
+                            <form method="post">
+                                <input type="hidden" name="reportId" value="@report.ReportId" />
+                                <input type="hidden" name="contentId" value="@report.ContentId" />
+                                <input type="hidden" name="removeContent" value="true" />
+                                <input type="hidden" name="isDocument" value="@report.IsDocument" />
+                                <button type="submit" style="font-size: .8em" class="btn btn-warning"><i class="fa fa-close"></i>&nbsp;Gỡ nội dung</button>
+                            </form>
+                        </td>
+                        <td>
+                            <input type="hidden" id="reportId_@index" value="@report.ReportId" />
+                            <input type="hidden" id="reportCount_@index" value="@report.UserViolationCount" />
+                            <button id="btnModal_@index" data-bs-toggle="modal" data-bs-target="#reportModal" class="btn btn-danger" style="font-size: .8em" title="Đánh dấu báo cáo láo" onclick="showDialog(@index)"><i class="fa fa-exclamation-triangle"></i>&nbsp;Đánh dấu</button>
+                        </td>
+                    }
+                    else
+                    {
+                        <td></td>
+                        <td></td>
+                    }
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="modal fade" id="reportModal">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Đánh dấu báo cáo láo</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <table>
+                    <tr>
+                        <td>Tên người dùng:</td>
+                        <td id="modal_username"></td>
+                    </tr>
+                    <tr>
+                        <td>Số lần vi phạm hiện tại:</td>
+                        <td id="modal_reportCount"></td>
+                    </tr>
+                </table>
+                <textarea id="modal_moderatorNote" class="mt-3" style="height:200px" placeholder="Nhập lý do đánh dấu..."></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                <button type="button" class="btn btn-danger" onclick="submitForm()"><i class="fa fa-exclamation-triangle"></i>&nbsp;Đánh dấu</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<form method="post" id="reportViolationForm">
+    <input type="hidden" name="reportId" id="form_reportId"/>
+    <input type="hidden" name="reportViolation" value="true" />
+    <input type="hidden" name="moderatorNote" id="form_moderatorNote" />
+</form>
+
+@section Scripts {
+    <script src="~/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function showDialog(index){
+            document.getElementById("modal_username").innerText = document.getElementById(`username_${index}`).innerText;
+            document.getElementById("form_reportId").value = document.getElementById(`reportId_${index}`).value;
+            document.getElementById("modal_reportCount").innerText = document.getElementById(`reportCount_${index}`).value;
+        }
+
+        function submitForm(){
+            document.getElementById("form_moderatorNote").value = document.getElementById("modal_moderatorNote").value;
+            document.getElementById("reportViolationForm").submit();
+        }
+    </script>
+}

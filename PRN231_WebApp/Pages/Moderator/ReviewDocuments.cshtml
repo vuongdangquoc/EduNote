@@ -1,0 +1,274 @@
+﻿@page
+@model PRN231_WebApp.Pages.Moderator.ReviewDocumentsModel
+@{
+}
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/heroicons@2.0.18/react/24/outline" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<!-- Include PDF.js from CDN -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+
+<div class="container mx-auto px-4">
+    <div class="flex justify-between items-center my-4">
+        <h2 class="text-3xl font-semibold text-blue-600 flex items-center">
+            <i class="fas fa-journal-whills mr-2"></i> Danh sách tài liệu
+        </h2>
+    </div>
+
+    <!-- Documents List -->
+    <div class="space-y-4">
+        @if (Model.Documents.Any())
+        {
+            @foreach (var d in Model.Documents)
+            {
+                <div class="bg-white rounded-lg shadow hover:shadow-md transition-shadow p-6">
+                    <div class="flex items-start space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-start justify-between mb-3">
+                                <div class="flex-1">
+                                    <div class="flex items-center space-x-2 mb-2">
+                                        <h3 class="text-lg font-semibold truncate">@d.Title</h3>
+                                    </div>
+                                    <p class="text-gray-600 mb-3 line-clamp-2">@d.Description</p>
+                                    <div class="flex items-center space-x-4 mb-3">
+                                        <div class="flex items-center space-x-2">
+                                            <div class="w-6 h-6 bg-gray-200 rounded-full flex items-center justify-center text-xs">@d.UserName.ElementAt(0)</div>
+                                            <span class="text-sm text-gray-600">@d.UserName</span>
+                                        </div>
+                                        <span class="text-sm text-gray-500">•</span>
+                                        <span class="text-sm text-gray-500">@d.CreatedDate</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-1 mb-3">
+                                        @foreach (var tag in d.Tags)
+                                        {
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">@tag</span>
+                                        }
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2 ml-4">
+                                    <button class="inline-flex items-center px-3 py-1 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50"
+                                            onclick="openPreviewModal('preview-modal-@d.ID', '@d.FilePath', '@d.Title', '@d.UserName', '@d.ID')">
+                                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                        </svg>
+                                        Xem
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Preview Modal for this document -->
+                <div id="preview-modal-@d.ID" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                    <div class="bg-white rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto p-6">
+                        <div class="flex items-center space-x-2 mb-4">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                            </svg>
+                            <h3 class="text-lg font-semibold">Xem trước tài liệu: @d.Title</h3>
+                        </div>
+                        <p class="text-gray-600 mb-6">Xem trước nội dung và thông tin chi tiết của tài liệu</p>
+                        <div class="space-y-6">
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-semibold mb-2">Thông tin tài liệu</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between"><span class="text-gray-600">Tiêu đề:</span><span class="font-medium">@d.Title</span></div>
+                                        <div class="flex justify-between"><span class="text-gray-600">Mô tả:</span><span>@(d.Description ?? "Không xác định")</span></div>
+                                        <div class="flex justify-between"><span class="text-gray-600">Số trang:</span><span id="page-count-@d.ID">Đang tải...</span></div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-2">Thông tin tác giả</h4>
+                                    <div class="space-y-2 text-sm">
+                                        <div class="flex justify-between"><span class="text-gray-600">Tên:</span><span class="font-medium">@d.UserName</span></div>
+                                        <div class="flex justify-between"><span class="text-gray-600">Email:</span><span>@(d.UserEmail ?? "Không có")</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-2">Xem trước nội dung</h4>
+                                <div class="border rounded-lg bg-gray-50 p-4 overflow-y-auto max-h-[70vh]">
+                                    <div id="pdf-container-@d.ID" class="space-y-4"></div>
+                                    <div class="flex justify-center space-x-4 mt-4">
+                                        <button id="prev-page-@d.ID" class="px-4 py-2 bg-gray-200 rounded-md disabled:opacity-50" disabled>Trang trước</button>
+                                        <span id="page-info-@d.ID" class="text-sm text-gray-600"></span>
+                                        <button id="next-page-@d.ID" class="px-4 py-2 bg-gray-200 rounded-md">Trang sau</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 flex justify-end space-x-2">
+                            <button class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50" onclick="closePreviewModal('preview-modal-@d.ID')">Đóng</button>
+
+                            <!-- Form duyệt tài liệu -->
+                            <form method="post" asp-page-handler="Approve" class="inline">
+                                <input type="hidden" name="docId" value="@d.ID" />
+                                <button type="submit" class="inline-flex items-center px-4 py-2 bg-green-600 text-white rounded-md text-sm hover:bg-green-700">
+                                    <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Duyệt
+                                </button>
+                            </form>
+
+                            <button class="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md text-sm" onclick="openRejectModal('reject-modal-@d.ID')">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                                Từ chối
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reject Modal for this document -->
+                <div id="reject-modal-@d.ID" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+                    <div class="bg-white rounded-lg max-w-md w-full p-6">
+                        <h3 class="text-lg font-semibold mb-4">Lý do từ chối: @d.Title</h3>
+
+                        <!-- Form từ chối tài liệu -->
+                        <form method="post" asp-page-handler="Reject">
+                            <input type="hidden" name="docId" value="@d.ID" />
+                            <textarea name="reason" id="reject-reason-@d.ID" class="w-full border rounded-md p-2 mb-4" rows="4" placeholder="Nhập lý do từ chối..." required></textarea>
+                            <div class="flex justify-end space-x-2">
+                                <button type="button" class="px-4 py-2 border border-gray-300 rounded-md text-sm text-gray-700 hover:bg-gray-50" onclick="closeRejectModal('reject-modal-@d.ID')">Hủy</button>
+                                <button type="submit" class="px-4 py-2 bg-red-600 text-white rounded-md text-sm hover:bg-red-700">Xác nhận</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="text-center py-12">
+                <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                <h3 class="text-xl font-semibold text-gray-600 mb-2">Không có tài liệu nào</h3>
+                <p class="text-gray-500">Thử thay đổi bộ lọc hoặc từ khóa tìm kiếm</p>
+            </div>
+        }
+    </div>
+
+    <script>
+        // Ensure PDF.js worker is set
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.worker.min.js';
+
+        // Function to render PDF
+        function renderPDF(url, containerId, pageCountId, pageInfoId, prevButtonId, nextButtonId) {
+            const container = document.getElementById(containerId);
+            let pdfDoc = null;
+            let currentPage = 1;
+            let totalPages = 0;
+
+            // Clear previous content
+            container.innerHTML = '<div class="text-center py-4"><p class="text-gray-600">Đang tải tài liệu...</p></div>';
+
+            // Load the PDF
+            pdfjsLib.getDocument(url).promise.then(pdf => {
+                pdfDoc = pdf;
+                totalPages = pdf.numPages;
+                document.getElementById(pageCountId).textContent = totalPages;
+                document.getElementById(pageInfoId).textContent = `Trang 1 / ${totalPages}`;
+
+                // Render all pages
+                container.innerHTML = ''; // Clear loading message
+                for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
+                    const canvas = document.createElement('canvas');
+                    canvas.id = `pdf-page-${containerId}-${pageNum}`;
+                    canvas.className = 'w-full border-b mb-4';
+                    container.appendChild(canvas);
+                    renderPage(pageNum, canvas);
+                }
+
+                // Update navigation buttons
+                updateNavigationButtons();
+
+                // Navigation button event listeners
+                document.getElementById(prevButtonId).addEventListener('click', () => {
+                    if (currentPage > 1) {
+                        currentPage--;
+                        scrollToPage(currentPage);
+                        updateNavigationButtons();
+                    }
+                });
+
+                document.getElementById(nextButtonId).addEventListener('click', () => {
+                    if (currentPage < totalPages) {
+                        currentPage++;
+                        scrollToPage(currentPage);
+                        updateNavigationButtons();
+                    }
+                });
+
+                function renderPage(pageNum, canvas) {
+                    pdfDoc.getPage(pageNum).then(page => {
+                        const viewport = page.getViewport({ scale: 1.0 });
+                        canvas.height = viewport.height;
+                        canvas.width = viewport.width;
+
+                        const renderContext = {
+                            canvasContext: canvas.getContext('2d'),
+                            viewport: viewport
+                        };
+                        page.render(renderContext);
+                    });
+                }
+
+                function scrollToPage(pageNum) {
+                    const canvas = document.getElementById(`pdf-page-${containerId}-${pageNum}`);
+                    canvas.scrollIntoView({ behavior: 'smooth' });
+                    document.getElementById(pageInfoId).textContent = `Trang ${pageNum} / ${totalPages}`;
+                }
+
+                function updateNavigationButtons() {
+                    document.getElementById(prevButtonId).disabled = currentPage === 1;
+                    document.getElementById(nextButtonId).disabled = currentPage === totalPages;
+                }
+            }).catch(error => {
+                console.error('Error loading PDF:', error);
+                container.innerHTML = `<div class="text-center py-4">
+                    <p class="text-red-600">Không thể tải tài liệu PDF. Vui lòng kiểm tra lại đường dẫn.</p>
+                </div>`;
+            });
+        }
+
+        function openPreviewModal(modalId, pdfUrl, title, userName, docId) {
+            console.log('Modal ID:', modalId);
+            console.log('Doc ID:', docId);
+            console.log('PDF URL:', pdfUrl);
+
+            const modal = document.getElementById(modalId);
+            if (!modal) {
+                console.error('Modal not found:', modalId);
+                return;
+            }
+
+            modal.classList.remove('hidden');
+            renderPDF(pdfUrl, `pdf-container-${docId}`, `page-count-${docId}`, `page-info-${docId}`, `prev-page-${docId}`, `next-page-${docId}`);
+        }
+
+        function closePreviewModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('hidden');
+            const docId = modalId.split('-').pop();
+            document.getElementById(`pdf-container-${docId}`).innerHTML = '';
+        }
+
+        function openRejectModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+
+        function closeRejectModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+    </script>

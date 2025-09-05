@@ -1,0 +1,182 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManageRequest.IndexModel
+@using System.Globalization
+@using PRN231_WebApp.DTOs.Enums
+@{
+    ViewData["Title"] = "Trang duyệt yêu cầu rút tiền";
+    var culture = new CultureInfo("vi-VN");
+}
+
+<!-- Thêm Chart.js và Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<h2 class="text-xl font-bold mb-3 text-primary">📊 Trang duyệt yêu cầu rút tiền</h2>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger mb-3" role="alert">@TempData["Error"]</div>
+}
+
+<!-- Form lọc và nút hành động -->
+<form method="post" class="mb-4">
+    <div class="row g-2">
+        <div class="col-12 col-sm-6 col-md-3 d-flex align-items-end flex-wrap gap-2">
+            <button type="submit" asp-page-handler="ApproveAll" class="btn btn-success btn-sm flex-fill">Duyệt tất cả</button>
+            <button type="submit" asp-page-handler="ExportExcel" class="btn btn-success btn-sm flex-fill">Xuất Excel</button>
+        </div>
+    </div>
+</form>
+
+<h3 class="text-lg font-semibold mb-3 text-dark">Danh sách yêu cầu rút tiền</h3>
+
+<!-- Bảng dữ liệu -->
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Tên người dùng</th>
+                <th>Email</th>
+                <th>Tên ngân hàng</th>
+                <th>Số tài khoản</th>
+                <th>Số tiền muốn rút</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Requests.Any())
+            {
+                @foreach (var item in Model.Requests)
+                {
+                    <tr>
+                        <td>@item.Username</td>
+                        <td>@item.Email</td>
+                        <td>@(item.BankAccount ?? "-")</td>
+                        <td>@(item.BankNumber ?? "-")</td>
+                        <td>@item.WithdrawWallet.ToString("N0", culture) ₫</td>
+                        <td>
+                            <form method="post" style="display:inline;">
+                                <input type="hidden" name="id" value="@item.Id" />
+                                <button type="submit" asp-page-handler="Approve" class="btn btn-success btn-xs">Duyệt</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">Không có yêu cầu rút tiền nào.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Phân trang -->
+@if (Model.TotalCount > Model.PageSize)
+{
+    <nav aria-label="Page navigation">
+        <ul class="pagination justify-content-center">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                int currentPage = Model.Page;
+                int startPage = Math.Max(1, currentPage - 2);
+                int endPage = Math.Min(totalPages, currentPage + 2);
+
+                if (currentPage > 1)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@(currentPage - 1)">Trước</a>
+                    </li>
+                }
+
+                for (int i = startPage; i <= endPage; i++)
+                {
+                    <li class="page-item @(i == currentPage ? "active" : "")">
+                        <a class="page-link" href="?page=@i">@i</a>
+                    </li>
+                }
+
+                if (currentPage < totalPages)
+                {
+                    <li class="page-item">
+                        <a class="page-link" href="?page=@(currentPage + 1)">Sau</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+}
+
+<!-- CSS tùy chỉnh -->
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        font-size: 0.9rem;
+    }
+
+    .table-responsive {
+        overflow-x: auto;
+    }
+
+    .table {
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        min-width: 600px;
+    }
+
+    .thead-dark {
+        background-color: #343a40;
+        color: #ffffff;
+    }
+
+    .table th, .table td {
+        vertical-align: middle;
+        padding: 8px;
+        font-size: 0.85rem;
+    }
+
+    .btn-success {
+        background-color: #28a745;
+        border-color: #28a745;
+        min-width: 80px;
+        height: 32px;
+        line-height: 1.4;
+        padding: 0.25rem 0.5rem;
+        border-radius: 5px;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+        font-size: 0.85rem;
+    }
+
+        .btn-success:hover {
+            background-color: #218838;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+
+    .btn-xs {
+        padding: 0.2rem 0.4rem;
+        font-size: 0.75rem;
+        line-height: 1.4;
+        border-radius: 0.2rem;
+        min-width: 50px;
+    }
+
+    .gap-2 {
+        gap: 0.5rem;
+    }
+
+    .pagination .page-link {
+        font-size: 0.85rem;
+        padding: 0.5rem 0.75rem;
+    }
+
+    .pagination .page-item.active .page-link {
+        background-color: #28a745;
+        border-color: #28a745;
+    }
+</style>

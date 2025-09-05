@@ -1,0 +1,106 @@
+﻿@page
+@model PRN231_WebApp.Pages.Admin.ManageModerator.IndexModel
+@{
+    ViewData["Title"] = "Quản lý Moderator";
+}
+
+<h2>Danh sách Moderator</h2>
+
+<a class="btn btn-primary mb-3" asp-page="Create">+ Thêm mới Moderator</a>
+
+<form method="get" class="row mb-3">
+    <div class="col-md-4">
+        <input class="form-control" type="text" name="Search" value="@Model.Search" placeholder="Tìm theo tên hoặc email..." />
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="IsActive">
+            <option value="">-- Tất cả trạng thái --</option>
+            <option value="true" selected="@(Model.IsActive == true)">Hoạt động</option>
+            <option value="false" selected="@(Model.IsActive == false)">Bị khóa</option>
+        </select>
+    </div>
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Lọc</button>
+    </div>
+</form>
+
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+@if (Model.TotalCount > 0)
+{
+    <p><strong>@Model.TotalCount</strong> moderators tìm thấy</p>
+}
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Tên</th>
+            <th>Email</th>
+            <th>Trạng thái</th>
+            <th>Ngày tạo</th>
+            <th>Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model.Moderators)
+        {
+            <tr>
+                <td>@user.Username</td>
+                <td>@user.Email</td>
+                <td>
+                    @if (user.IsActive)
+                    {
+                        <span class="badge bg-success">Hoạt động</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Bị khóa</span>
+                    }
+                </td>
+                <td>@user.CreatedAt.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-page="Details" asp-route-id="@user.Id">Chi tiết</a>
+                    <a class="btn btn-warning btn-sm" asp-page="Edit" asp-route-id="@user.Id">Sửa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<!-- ✅ Phân trang -->
+@if (Model.TotalPages > 1)
+{
+    <nav>
+        <ul class="pagination">
+            <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-page="@(Model.Page - 1)"
+                   asp-route-search="@Model.Search"
+                   asp-route-isActive="@Model.IsActive">Previous</a>
+            </li>
+
+            @for (int i = 1; i <= Model.TotalPages; i++)
+            {
+                <li class="page-item @(Model.Page == i ? "active" : "")">
+                    <a class="page-link"
+                       asp-page="./Index"
+                       asp-route-page="@i"
+                       asp-route-search="@Model.Search"
+                       asp-route-isActive="@Model.IsActive">@i</a>
+                </li>
+            }
+
+            <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                <a class="page-link"
+                   asp-page="./Index"
+                   asp-route-page="@(Model.Page + 1)"
+                   asp-route-search="@Model.Search"
+                   asp-route-isActive="@Model.IsActive">Next</a>
+            </li>
+        </ul>
+    </nav>
+}
